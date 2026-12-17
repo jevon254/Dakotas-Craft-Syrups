@@ -339,9 +339,9 @@
   <div class="wrap">
     <div class="sec-head">
       <h2>Flavors &amp; pricing</h2>
-      <p>Every flavor comes in all three sizes, so try a sample or stock up.</p>
+      <p>Every flavor comes in every size, so try a sample or stock up.</p>
     </div>
-    <div class="prices">
+    <div class="prices" id="price-strip">
       <div><b>$10</b><span>8 oz bottle</span></div>
       <div><b>$5</b><span>4 oz bottle</span></div>
       <div><b>$2</b><span>1.5 oz sample</span></div>
@@ -614,8 +614,14 @@ let SYRUPS = {
   ]
 };
 
-/* SIZES AND PRICES: edit here. Every flavor is offered in every size. */
-const SIZES = [["8 oz", 10], ["4 oz", 5], ["1.5 oz", 2]];
+/* SIZES AND PRICES: backup list, used only if the Google Sheet can't be read.
+   The live prices come from "Price" rows in the sheet (see loadFlavorSheet). */
+let SIZES = [["8 oz", 10], ["4 oz", 5], ["1.5 oz", 2]];
+const money = n => '$' + (Number.isInteger(n) ? n : n.toFixed(2));
+function renderPrices() {
+  document.getElementById('price-strip').innerHTML = SIZES.map(([sz, pr], i) =>
+    `<div><b>${money(pr)}</b><span>${esc(sz)} ${i === SIZES.length - 1 && SIZES.length > 1 ? 'sample' : 'bottle'}</span></div>`).join('');
+}
 
 const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const fullName = (cat, name) => cat === "Sugar Free" ? "Sugar Free " + name : name;
@@ -685,8 +691,11 @@ function fillFlavors() {
 fillFlavors();
 
 const sizeBox = document.getElementById('b-sizes');
-sizeBox.innerHTML = SIZES.map(([sz, pr], i) =>
-  `<label><input type="radio" name="b-size" form="b-none" value="${i}"${i === 0 ? ' checked' : ''}><span>${sz}<small>$${pr}</small></span></label>`).join('');
+function fillSizes() {
+  sizeBox.innerHTML = SIZES.map(([sz, pr], i) =>
+    `<label><input type="radio" name="b-size" form="b-none" value="${i}"${i === 0 ? ' checked' : ''}><span>${esc(sz)}<small>${money(pr)}</small></span></label>`).join('');
+}
+fillSizes();
 
 let bQty = 1;
 const bQtyOut = document.getElementById('b-qty');
@@ -720,9 +729,9 @@ listEl.addEventListener('click', e => {
 function renderList() {
   listEl.innerHTML = items.length ? items.map((it, i) => {
     const [sz, pr] = SIZES[it.size];
-    return `<li><div><strong>${esc(it.id)}</strong><span>${sz} · $${pr} each</span></div>
+    return `<li><div><strong>${esc(it.id)}</strong><span>${esc(sz)} · ${money(pr)} each</span></div>
       <div class="li-qty"><button type="button" data-i="${i}" data-act="-1" aria-label="One fewer">−</button><output>${it.q}</output><button type="button" data-i="${i}" data-act="1" aria-label="One more">+</button></div>
-      <b>$${it.q * pr}</b>
+      <b>${money(it.q * pr)}</b>
       <button type="button" class="li-x" data-i="${i}" data-act="remove" aria-label="Remove ${esc(it.id)} ${sz}">×</button></li>`;
   }).join('') : '<li class="empty">Nothing added yet. Pick a flavor and size above.</li>';
   updateSummary();
@@ -732,10 +741,10 @@ function updateSummary() {
   const n = items.reduce((s, it) => s + it.q, 0);
   const total = items.reduce((s, it) => s + it.q * SIZES[it.size][1], 0);
   document.getElementById('summary-count').textContent = n ? `${n} bottle${n > 1 ? 's' : ''}, estimated total` : 'Estimated total';
-  document.getElementById('summary-total').textContent = '$' + total;
+  document.getElementById('summary-total').textContent = money(total);
   document.getElementById('order-field').value = items.map(it => `${it.q} x ${it.id} (${SIZES[it.size][0]})`).join('\n');
   document.getElementById('bottles-field').value = n;
-  document.getElementById('total-field').value = '$' + total;
+  document.getElementById('total-field').value = money(total);
   return n;
 }
 renderList();
@@ -774,13 +783,26 @@ async function loadFlavorSheet() {
     const head = rows.shift().map(h => h.trim().toLowerCase());
     const col = name => head.findIndex(h => h.startsWith(name));
     const [cC, fC, iC, oC] = [col('category'), col('flavor'), col('ingredient'), col('on menu')];
-    const list = {};
+    const list = {}, sizes = [];
     rows.forEach(r => {
       const cat = (r[cC] || '').trim(), name = (r[fC] || '').trim();
       const on = oC < 0 ? 'yes' : (r[oC] || '').trim().toLowerCase();
       if (!cat || !name || ['no', 'n', 'false', 'off'].includes(on)) return;
+      /* "Price" rows: Flavor column = bottle size, Ingredients column = price */
+      if (/^prices?$/i.test(cat)) {
+        const pr = parseFloat((r[iC] || '').replace(/[^0-9.]/g, ''));
+        if (pr > 0) sizes.push([name, pr]);
+        return;
+      }
       (list[cat] = list[cat] || []).push([name, (r[iC] || '').trim()]);
     });
+    if (sizes.length) {
+      SIZES = sizes;
+      renderPrices();
+      fillSizes();
+      for (let i = items.length - 1; i >= 0; i--) if (items[i].size >= SIZES.length) items.splice(i, 1);
+      renderList();
+    }
     if (!Object.keys(list).length) return;
     SYRUPS = list;
     renderMenu();
