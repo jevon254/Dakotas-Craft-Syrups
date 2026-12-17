@@ -3,859 +3,440 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dakota's Craft Syrups — Because every drink deserves a little something extra</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<title>Dakota's Craft Syrups | Handmade in Colorado Springs</title>
+<meta name="description" content="Small-batch craft syrups handmade by Dakota in Colorado Springs, CO. Dozens of flavors, including seasonal and sugar free. Send an order request online.">
+<!-- Preview card when the link is shared on Facebook, Instagram, texts, etc. -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dakota's Craft Syrups">
+<meta property="og:description" content="Small-batch craft syrups handmade in Colorado Springs. Dozens of flavors, including seasonal and sugar free. Send an order request online.">
+<meta property="og:url" content="https://dakotascraftsyrups.com/">
+<meta property="og:image" content="https://dakotascraftsyrups.com/images/hero.jpg">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="canonical" href="https://dakotascraftsyrups.com/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --purple: #7B2FBE;
-    --purple-light: #9B59D0;
-    --purple-dark: #5A1F8A;
-    --teal: #0ABFBC;
-    --teal-dark: #089E9B;
-    --lime: #A8E63D;
-    --lime-dark: #8BCF2A;
-    --white: #FFFFFF;
-    --off-white: #FAF9FC;
-    --gray-100: #F3F0F8;
-    --gray-200: #E8E2F2;
-    --gray-500: #8B7FA8;
-    --gray-700: #4A3F5C;
-    --gray-900: #1E1528;
-    --font-display: 'Playfair Display', serif;
-    --font-body: 'DM Sans', sans-serif;
-    --radius: 12px;
-    --radius-lg: 20px;
-    --shadow: 0 4px 24px rgba(123,47,190,0.10);
-    --shadow-lg: 0 8px 40px rgba(123,47,190,0.18);
+    --ink: #2A2233;
+    --muted: #6F6779;
+    --paper: #FAF7F2;
+    --paper-2: #F2EDE4;
+    --line: #DED6CA;
+    --plum: #5B2A86;
+    --plum-dark: #3F1C5E;
+    --teal: #087572;
+    --serif: 'Playfair Display', Georgia, serif;
+    --sans: 'DM Sans', system-ui, -apple-system, sans-serif;
   }
-
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body { font-family: var(--font-body); background: var(--off-white); color: var(--gray-900); line-height: 1.6; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  :focus-visible { outline: 2px solid var(--plum); outline-offset: 3px; }
+  .skip { position: absolute; left: 1rem; top: -100px; z-index: 50; background: var(--plum); color: #fff; padding: .6rem 1rem; border-radius: 3px; }
+  .skip:focus { top: .75rem; }
+  body { font-family: var(--sans); background: var(--paper); color: var(--ink); line-height: 1.65; font-size: 17px; -webkit-font-smoothing: antialiased; }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 1.5rem; }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.12; letter-spacing: -.01em; }
+  h2 { font-size: clamp(2rem, 4vw, 2.75rem); }
+  .muted { color: var(--muted); }
 
-  /* ── NAV ── */
-  nav {
-    position: sticky; top: 0; z-index: 100;
-    background: rgba(255,255,255,0.96);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--gray-200);
-    padding: 0 2rem;
-    display: flex; align-items: center; justify-content: space-between;
-    height: 64px;
+  .btn { display: inline-block; background: var(--plum); color: #fff; text-decoration: none; font-weight: 600; font-size: .95rem; padding: .9rem 1.6rem; border-radius: 3px; border: 0; cursor: pointer; font-family: var(--sans); letter-spacing: .01em; }
+  .btn:hover { background: var(--plum-dark); }
+  .hero-actions .link, .about .link { display: inline-block; padding: .5rem 0; }
+  .link { color: var(--plum); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+
+  /* Header */
+  header { position: sticky; top: 0; z-index: 20; background: var(--paper); border-bottom: 1px solid var(--line); }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .logo { font-family: var(--serif); font-size: 1.3rem; text-decoration: none; color: var(--plum); display: inline-flex; align-items: center; gap: .6rem; }
+  .logo img { width: 44px; height: 44px; flex: none; }
+  .nav-right { display: flex; align-items: center; gap: 2rem; }
+  .nav ul { display: flex; gap: 1.75rem; list-style: none; font-size: .93rem; }
+  .btn-sm { padding: .55rem 1.2rem; font-size: .9rem; }
+  .menu-btn { display: none; width: 44px; height: 44px; border: 0; background: none; cursor: pointer; flex-direction: column; justify-content: center; align-items: center; gap: 5px; }
+  .menu-btn span { display: block; width: 22px; height: 2px; background: var(--ink); transition: transform .2s, opacity .2s; }
+  .menu-btn[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .menu-btn[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+  .menu-btn[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  .kicker { font-size: .8rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--teal) !important; margin-bottom: .75rem !important; }
+  .about { background: #fff; border-bottom: 1px solid var(--line); }
+  .sub-head { font-size: 1.6rem; margin: 4.5rem 0 1.25rem; }
+  .steps { list-style: none; counter-reset: st; margin: 0 0 1.5rem; }
+  .steps li { counter-increment: st; position: relative; padding: 0 0 1rem 2.6rem; color: #4A4253; }
+  .steps li::before { content: counter(st); position: absolute; left: 0; top: -.05rem; width: 1.75rem; height: 1.75rem; border: 1px solid var(--plum); color: var(--plum); border-radius: 50%; display: grid; place-items: center; font-size: .85rem; font-weight: 600; }
+  .steps strong { color: var(--ink); }
+  .nav ul a { text-decoration: none; }
+  .nav ul a:hover { color: var(--plum); }
+
+  /* Hero */
+  .hero { display: grid; grid-template-columns: 1fr 1fr; min-height: min(78vh, 680px); border-bottom: 1px solid var(--line); }
+  .hero-text { display: flex; flex-direction: column; justify-content: center; padding: 4rem 3.5rem 4rem max(1.5rem, calc((100vw - 1120px) / 2 + 1.5rem)); }
+  .hero h1 { font-size: clamp(2.6rem, 5.2vw, 4.25rem); margin-bottom: 1.5rem; }
+  .hero h1 i { color: var(--plum); }
+  .hero p { color: var(--muted); font-size: 1.12rem; max-width: 30rem; margin-bottom: 2.25rem; }
+  .hero-actions { display: flex; gap: 1.75rem; align-items: center; flex-wrap: wrap; }
+  .hero-img { background: var(--paper-2); }
+  .hero-img img { width: 100%; height: 100%; object-fit: cover; object-position: 30% 70%; }
+
+  .notice { background: var(--plum-dark); color: rgba(255,255,255,.88); font-size: .85rem; text-align: center; padding: .7rem 1.5rem; }
+  .notice strong { color: #fff; font-weight: 600; }
+
+  section { padding: 6rem 0; }
+  .sec-head { display: flex; justify-content: space-between; align-items: end; gap: 2rem; margin-bottom: 3rem; flex-wrap: wrap; }
+  .sec-head p { color: var(--muted); max-width: 26rem; }
+
+  /* In the glass */
+  .glass-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .glass img { width: 100%; aspect-ratio: 4/5; object-fit: cover; background: var(--paper-2); }
+  .glass figcaption { padding-top: .8rem; }
+  .glass figcaption strong { display: block; font-family: var(--serif); font-weight: 500; font-size: 1.15rem; line-height: 1.25; }
+  .glass figcaption span { font-size: .88rem; color: var(--muted); }
+
+  /* Menu */
+  .menu { background: var(--paper-2); }
+  .prices { display: flex; flex-wrap: wrap; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line); margin-bottom: 3.5rem; }
+  .prices div { flex: 1 1 0; min-width: 130px; padding: 1.1rem 1rem 1.1rem 0; }
+  .prices div + div { padding-left: 1.25rem; border-left: 1px solid var(--line); }
+  .prices b { display: block; font-family: var(--serif); font-weight: 500; font-size: 1.9rem; }
+  .prices span { font-size: .85rem; color: var(--muted); }
+  .menu-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 3.5rem; }
+  .menu-group { margin-bottom: 2.75rem; }
+  .menu-group summary { list-style: none; display: flex; justify-content: space-between; align-items: baseline; padding-bottom: .6rem; border-bottom: 1px solid var(--line); margin-bottom: .4rem; pointer-events: none; }
+  .menu-group summary::-webkit-details-marker { display: none; }
+  .menu-group h3 { font-family: var(--sans); font-size: .8rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--teal); }
+  .menu-group .count { display: none; font-size: .85rem; color: var(--muted); }
+  .group-note { font-size: .85rem; color: var(--muted); margin-bottom: .2rem; }
+  .item { padding: .65rem 0; border-bottom: 1px dotted var(--line); }
+  .item strong { font-family: var(--serif); font-weight: 500; font-size: 1.12rem; }
+  .item span { display: block; font-size: .85rem; color: var(--muted); }
+
+  /* Story */
+  .story-grid { display: grid; grid-template-columns: 5fr 6fr; gap: 5rem; align-items: center; }
+  .story-grid img { width: 100%; aspect-ratio: 4/5; object-fit: cover; background: var(--paper-2); }
+  .story-grid h2 { margin-bottom: 1.5rem; }
+  .story-grid p { margin-bottom: 1.1rem; color: #4A4253; }
+  .sig { font-family: var(--serif); font-style: italic; font-size: 1.5rem; color: var(--plum) !important; margin-top: 1.5rem; }
+
+  /* Order */
+  .order { background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .order-grid { display: grid; grid-template-columns: 4fr 7fr; gap: 5rem; align-items: start; }
+  .order-intro { position: sticky; top: 100px; }
+  .order-intro h2 { margin-bottom: 1.25rem; }
+  .order-intro p { color: var(--muted); margin-bottom: 1rem; }
+  .order-intro .small { font-size: .9rem; }
+
+  .mode { display: flex; gap: 2rem; border-bottom: 1px solid var(--line); margin-bottom: 2.25rem; }
+  .mode label { padding: 0 0 .8rem; margin-bottom: -1px; cursor: pointer; font-weight: 600; color: var(--muted); border-bottom: 2px solid transparent; font-size: 1rem; }
+  .mode input { position: absolute; opacity: 0; pointer-events: none; }
+  .mode label:has(input:checked) { color: var(--ink); border-color: var(--plum); }
+  .mode label:has(input:focus-visible) { outline: 2px solid var(--plum); outline-offset: 4px; }
+
+  fieldset { border: 0; margin-bottom: 2.5rem; }
+  legend { font-family: var(--serif); font-size: 1.4rem; margin-bottom: 1rem; }
+  .pick-group { margin-bottom: 1.5rem; }
+  .pick-group h4 { font-size: .75rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--teal); margin-bottom: .25rem; }
+  .builder { display: grid; grid-template-columns: 1fr auto auto auto; gap: 1rem; align-items: end; background: var(--paper); border: 1px solid var(--line); border-radius: 4px; padding: 1.1rem; }
+  .b-field label, .b-label { display: block; font-size: .78rem; font-weight: 600; margin-bottom: .35rem; color: var(--muted); }
+  .builder select { background: #fff; }
+  .b-sizes { display: flex; border: 1px solid var(--line); border-radius: 3px; overflow: hidden; background: #fff; }
+  .b-sizes label { margin: 0; cursor: pointer; }
+  .b-sizes input { position: absolute; opacity: 0; pointer-events: none; }
+  .b-sizes span { display: block; padding: .45rem .75rem; text-align: center; font-size: .88rem; font-weight: 600; line-height: 1.25; }
+  .b-sizes span small { display: block; font-weight: 400; color: var(--muted); font-size: .75rem; }
+  .b-sizes label + label span { border-left: 1px solid var(--line); }
+  .b-sizes input:checked + span { background: var(--plum); color: #fff; }
+  .b-sizes input:checked + span small { color: rgba(255,255,255,.8); }
+  .b-sizes input:focus-visible + span { outline: 2px solid var(--plum); outline-offset: -3px; }
+  .b-qty, .li-qty { display: flex; align-items: center; border: 1px solid var(--line); border-radius: 3px; background: #fff; }
+  .b-qty button, .li-qty button { width: 34px; height: 46px; border: 0; background: none; color: var(--plum); font-size: 1.1rem; cursor: pointer; }
+  .b-qty output, .li-qty output { min-width: 1.8rem; text-align: center; font-weight: 600; }
+  .b-add { height: 48px; padding: 0 1.5rem; }
+  .order-list { list-style: none; margin-top: 1.25rem; }
+  .order-list li { display: grid; grid-template-columns: 1fr auto 4rem auto; gap: 1rem; align-items: center; padding: .7rem 0; border-bottom: 1px solid #EEE8DF; }
+  .order-list li strong { display: block; font-weight: 600; }
+  .order-list li span { font-size: .85rem; color: var(--muted); }
+  .order-list li b { text-align: right; font-weight: 600; }
+  .order-list .li-qty button { height: 32px; width: 30px; }
+  .order-list .li-qty { justify-self: start; }
+  .li-x { border: 0; background: none; font-size: 1.4rem; color: var(--muted); cursor: pointer; width: 28px; line-height: 1; }
+  .li-x:hover { color: #A4262C; }
+  .order-list li.empty { display: block; color: var(--muted); font-size: .92rem; font-style: italic; }
+  .total { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--ink); margin-top: 1rem; padding-top: .9rem; flex-wrap: wrap; gap: .5rem; }
+  .total strong { font-family: var(--serif); font-weight: 500; font-size: 1.6rem; }
+  .hint { font-size: .82rem; color: var(--muted); margin-top: .35rem; }
+
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+  .field { margin-bottom: 1.25rem; }
+  label { display: block; font-size: .88rem; font-weight: 600; margin-bottom: .35rem; }
+  .opt { font-weight: 400; color: var(--muted); }
+  input[type=text], input[type=email], input[type=tel], select, textarea { width: 100%; font: inherit; font-size: 1rem; padding: .75rem .85rem; background: var(--paper); border: 1px solid var(--line); border-radius: 3px; color: var(--ink); }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--plum); background: #fff; }
+  textarea { min-height: 120px; resize: vertical; }
+  .check { display: flex; gap: .65rem; font-weight: 400; font-size: .92rem; }
+  .check input { margin-top: .3rem; width: 17px; height: 17px; accent-color: var(--plum); flex-shrink: 0; }
+  .form-error { color: #A4262C; font-size: .9rem; margin-top: .75rem; min-height: 1.3em; }
+  .hp { position: absolute; left: -9999px; }
+  .thanks { padding: 3rem 0; }
+  .thanks h3 { font-size: 2rem; margin-bottom: .6rem; }
+  .thanks p { color: var(--muted); }
+
+  /* Recipes */
+  .recipes-list { border-top: 1px solid var(--ink); }
+  .recipe { border-bottom: 1px solid var(--line); }
+  .recipe summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1fr auto auto; gap: 1.5rem; align-items: baseline; padding: 1.2rem 0; }
+  .recipe summary::-webkit-details-marker { display: none; }
+  .recipe summary h3 { font-size: 1.35rem; }
+  .recipe summary .uses { font-size: .88rem; color: var(--muted); }
+  .recipe summary .tog { color: var(--plum); font-size: 1.3rem; line-height: 1; width: 1rem; text-align: center; }
+  .recipe[open] summary .tog { transform: rotate(45deg); }
+  .recipe summary:hover h3 { color: var(--plum); }
+  .recipe-body { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; padding: 0 0 1.75rem; font-size: .95rem; color: #4A4253; }
+  .recipe-body h4 { font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: var(--teal); margin-bottom: .5rem; }
+  .recipe-body ul, .recipe-body ol { padding-left: 1.1rem; }
+  .recipe-body li { margin-bottom: .25rem; }
+  .recipe-body .tip { grid-column: 1 / -1; margin-top: -1.25rem; font-style: italic; color: var(--muted); }
+
+  /* Footer */
+  footer { background: var(--ink); color: rgba(255,255,255,.7); padding: 4.5rem 0 2rem; font-size: .92rem; }
+  .foot-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 3rem; padding-bottom: 3rem; border-bottom: 1px solid rgba(255,255,255,.12); }
+  footer .logo { color: #fff; font-size: 1.6rem; display: block; margin-bottom: .6rem; }
+  .foot-badge { display: block; width: 96px; height: 96px; margin-bottom: .9rem; }
+  footer h4 { font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.5); font-weight: 600; margin-bottom: .8rem; }
+  footer ul { list-style: none; }
+  footer li { margin-bottom: .45rem; }
+  footer a { color: #fff; text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+  .legal { padding-top: 2rem; font-size: .8rem; color: rgba(255,255,255,.5); max-width: 860px; }
+  .legal p { margin-bottom: .8rem; }
+  .legal strong { color: rgba(255,255,255,.8); font-weight: 600; }
+
+  .order-grid > *, .hero > *, .story-grid > * { min-width: 0; }
+  @media (max-width: 420px) {
+    .logo { font-size: 1rem !important; gap: .45rem; }
+    .logo img { width: 34px; height: 34px; }
+    .btn-sm { padding: .5rem .85rem; }
+    .nav-right { gap: .25rem !important; }
+    .builder { grid-template-columns: 1fr !important; }
+    .b-sizes label { flex: 1; }
+    .b-qty { justify-content: space-between; }
+    .hero-actions { gap: 1rem; }
   }
-  .nav-logo { font-family: var(--font-display); font-size: 1.2rem; color: var(--purple); text-decoration: none; font-weight: 700; }
-  .nav-links { display: flex; gap: 2rem; list-style: none; }
-  .nav-links a { text-decoration: none; color: var(--gray-700); font-size: 0.875rem; font-weight: 500; transition: color 0.2s; }
-  .nav-links a:hover { color: var(--purple); }
-
-  /* ── HERO ── */
-  #hero {
-    background: linear-gradient(135deg, var(--purple-dark) 0%, var(--purple) 55%, #4A1A7A 100%);
-    min-height: 85vh;
-    display: flex; align-items: center; justify-content: center;
-    text-align: center; padding: 4rem 2rem;
-    position: relative; overflow: hidden;
+  @media (max-width: 360px) {
+    .nav.wrap { padding-left: 1rem; padding-right: 1rem; }
+    .logo { font-size: .92rem !important; gap: .35rem; }
+    .logo img { width: 30px; height: 30px; }
+    .btn-sm { padding: .5rem .65rem; }
+    .nav-right { gap: 0 !important; }
   }
-  #hero::before {
-    content: '';
-    position: absolute; inset: 0;
-    background:
-      radial-gradient(circle at 15% 50%, rgba(10,191,188,0.3) 0%, transparent 50%),
-      radial-gradient(circle at 85% 20%, rgba(168,230,61,0.15) 0%, transparent 40%),
-      radial-gradient(circle at 55% 85%, rgba(10,191,188,0.15) 0%, transparent 40%);
+  @media (max-width: 900px) {
+    body { font-size: 16px; }
+    .menu-btn { display: flex; }
+    .logo { font-size: 1.1rem; white-space: nowrap; }
+    .menu-group { margin-bottom: 0; }
+    .menu-group summary { pointer-events: auto; cursor: pointer; padding: 1rem 0; margin: 0; }
+    .menu-group .count { display: inline; }
+    .menu-group .count::after { content: ' +'; color: var(--plum); font-weight: 600; }
+    .menu-group[open] .count::after { content: ' −'; }
+    .menu-group[open] { padding-bottom: 1rem; }
+    .nav-right { gap: .5rem; }
+    .nav-links { display: none !important; position: absolute; top: 64px; left: 0; right: 0; background: var(--paper); border-bottom: 1px solid var(--line); flex-direction: column; gap: 0 !important; padding: .5rem 1.5rem 1rem; box-shadow: 0 12px 24px rgba(42,34,51,.08); }
+    .nav-links.open { display: flex !important; }
+    .nav-links a { display: block; padding: .85rem 0; font-size: 1.05rem; border-bottom: 1px solid var(--line); }
+    .nav-links li:last-child a { border-bottom: 0; }
+    .sub-head { margin-top: 3rem; }
+    .b-qty button, .li-qty button, .order-list .li-qty button { width: 44px; height: 44px; }
+    .li-x { width: 44px; height: 44px; }
+    .b-sizes span { padding: .55rem .8rem; }
+    .hero { grid-template-columns: 1fr; min-height: 0; }
+    .hero-text { padding: 3rem 1.5rem; }
+    .hero-img { aspect-ratio: 4/3; order: -1; }
+    section { padding: 4rem 0; }
+    .glass-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .glass img { aspect-ratio: 4/3; }
+    .menu-cols { grid-template-columns: 1fr; }
+    .story-grid, .order-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .story-grid img { aspect-ratio: 4/5; max-width: 480px; }
+    .order-intro { position: static; }
+    .row, .recipe-body { grid-template-columns: 1fr; }
+    .builder { grid-template-columns: 1fr auto; }
+    .b-flavor { grid-column: 1 / -1; }
+    .b-add { grid-column: 1 / -1; width: 100%; }
+    .order-list li { grid-template-columns: 1fr auto auto; gap: .5rem .75rem; }
+    .order-list li > div:first-child { grid-column: 1 / -1; }
+    .order-list li b { text-align: left; }
+    .recipe-body { gap: 1.25rem; }
+    .recipe-body .tip { margin-top: 0; }
+    .recipe summary { grid-template-columns: 1fr auto; }
+    .recipe summary .uses { grid-row: 2; }
+    .foot-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .prices div { min-width: 0; }
+    .prices b { font-size: 1.6rem; }
   }
-  .hero-content { position: relative; z-index: 1; max-width: 800px; }
-  .hero-badge {
-    display: inline-block;
-    background: rgba(10,191,188,0.2); border: 1px solid rgba(10,191,188,0.4);
-    color: var(--teal); font-size: 0.75rem; font-weight: 600;
-    letter-spacing: 0.12em; text-transform: uppercase;
-    padding: 0.35rem 1rem; border-radius: 100px; margin-bottom: 1.5rem;
-  }
-  .hero-title { font-family: var(--font-display); font-size: clamp(2.8rem, 7vw, 5.5rem); color: var(--white); line-height: 1.1; margin-bottom: 1rem; }
-  .hero-title span { color: var(--lime); }
-  .hero-tagline { font-size: clamp(1rem, 2.5vw, 1.25rem); color: rgba(255,255,255,0.8); margin-bottom: 2.5rem; font-weight: 300; }
-  .hero-ctas { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
-  .btn-primary { background: var(--lime); color: var(--gray-900); padding: 0.85rem 2rem; border-radius: 100px; font-weight: 600; font-size: 0.95rem; text-decoration: none; transition: all 0.2s; }
-  .btn-primary:hover { background: var(--lime-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(168,230,61,0.3); }
-  .btn-outline { background: transparent; color: var(--white); padding: 0.85rem 2rem; border-radius: 100px; font-weight: 500; font-size: 0.95rem; text-decoration: none; border: 1.5px solid rgba(255,255,255,0.4); transition: all 0.2s; }
-  .btn-outline:hover { border-color: var(--white); background: rgba(255,255,255,0.1); }
-
-  /* ── NOTICE BAR ── */
-  #cottage-notice {
-    background: linear-gradient(90deg, var(--teal-dark), var(--teal));
-    padding: 0.85rem 2rem; text-align: center;
-  }
-  .cottage-notice-inner { max-width: 900px; margin: 0 auto; }
-  .cottage-notice-inner p { color: var(--white); font-size: 0.85rem; font-weight: 500; }
-  .cottage-notice-inner strong { font-weight: 700; }
-
-  /* ── SHARED SECTION STYLES ── */
-  section { padding: 5rem 2rem; }
-  .section-inner { max-width: 1200px; margin: 0 auto; }
-  .section-header { margin-bottom: 3rem; }
-  .section-eyebrow { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--teal); margin-bottom: 0.4rem; }
-  .section-title { font-family: var(--font-display); font-size: clamp(1.8rem, 4vw, 2.8rem); color: var(--gray-900); line-height: 1.2; margin-bottom: 0.75rem; }
-  .section-subtitle { color: var(--gray-500); font-size: 0.95rem; max-width: 520px; }
-
-  /* ── FEED ── */
-  #feed { background: var(--white); }
-  .feed-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-    gap: 1.5rem;
-  }
-  .feed-card {
-    background: var(--white);
-    border-radius: var(--radius-lg);
-    border: 1.5px solid var(--gray-200);
-    overflow: hidden;
-    transition: all 0.25s;
-  }
-  .feed-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: transparent; }
-  .feed-card-img {
-    width: 100%; aspect-ratio: 4/3; object-fit: cover;
-    display: block; background: var(--gray-100);
-  }
-  .feed-card-img-placeholder {
-    width: 100%; aspect-ratio: 4/3;
-    background: linear-gradient(135deg, var(--gray-100), var(--gray-200));
-    display: flex; align-items: center; justify-content: center;
-    font-size: 3rem;
-  }
-  .feed-card-body { padding: 1.25rem 1.5rem 1.5rem; }
-  .feed-card-tag {
-    display: inline-block;
-    font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em;
-    padding: 0.2rem 0.65rem; border-radius: 100px; margin-bottom: 0.65rem;
-  }
-  .tag-coffee { background: #FDF0DC; color: #9B6A00; }
-  .tag-mocktail { background: #E8F8F5; color: #0A7A78; }
-  .tag-cocktail { background: #F3E8FC; color: #6B1FA8; }
-  .tag-dirty-soda { background: #FDE8F0; color: #A81F5A; }
-  .tag-syrup { background: var(--gray-100); color: var(--purple); }
-  .tag-hot { background: #FEF0E8; color: #A84A1F; }
-  .feed-card-title { font-family: var(--font-display); font-size: 1.2rem; color: var(--gray-900); font-weight: 700; margin-bottom: 0.4rem; }
-  .feed-card-desc { font-size: 0.875rem; color: var(--gray-500); line-height: 1.6; margin-bottom: 0.75rem; }
-  .feed-card-syrup { font-size: 0.8rem; color: var(--purple); font-weight: 600; display: flex; align-items: center; gap: 0.3rem; }
-
-  /* ── ADD MORE POSTS NOTE ── */
-  .feed-add-note {
-    background: var(--gray-100); border: 2px dashed var(--gray-200);
-    border-radius: var(--radius-lg); padding: 2.5rem;
-    text-align: center; color: var(--gray-500); font-size: 0.875rem;
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    min-height: 300px; gap: 0.5rem;
-  }
-  .feed-add-note .add-icon { font-size: 2rem; margin-bottom: 0.5rem; }
-  .feed-add-note strong { color: var(--gray-700); display: block; font-size: 1rem; }
-
-  /* ── PRICING ── */
-  #pricing { background: var(--gray-100); padding: 4rem 2rem; }
-  .pricing-header { text-align: center; margin-bottom: 2rem; }
-  .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1rem; max-width: 860px; margin: 0 auto; }
-  .price-card { background: var(--white); border-radius: var(--radius); padding: 1.5rem; text-align: center; border: 1.5px solid var(--gray-200); position: relative; transition: all 0.2s; }
-  .price-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
-  .price-card.featured { border-color: var(--purple); box-shadow: var(--shadow); }
-  .best-badge { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: var(--lime); color: var(--gray-900); font-size: 0.68rem; font-weight: 700; padding: 0.2rem 0.75rem; border-radius: 100px; white-space: nowrap; }
-  .price-card .bottles { font-size: 0.82rem; color: var(--gray-500); margin-bottom: 0.25rem; font-weight: 500; }
-  .price-card .amount { font-family: var(--font-display); font-size: 2.2rem; color: var(--purple); font-weight: 700; }
-  .price-card .per-bottle { font-size: 0.78rem; color: var(--gray-500); margin-top: 0.2rem; }
-  .price-card .savings { font-size: 0.78rem; color: var(--teal-dark); font-weight: 600; margin-top: 0.3rem; }
-
-  /* ── SYRUP SHOWCASE ── */
-  #syrups { background: var(--off-white); }
-  .syrup-filters { display: flex; gap: 0.75rem; margin-bottom: 2.5rem; flex-wrap: wrap; }
-  .filter-btn { padding: 0.5rem 1.25rem; border-radius: 100px; border: 1.5px solid var(--gray-200); background: var(--white); color: var(--gray-700); font-size: 0.875rem; font-weight: 500; cursor: pointer; transition: all 0.2s; font-family: var(--font-body); }
-  .filter-btn:hover { border-color: var(--purple); color: var(--purple); }
-  .filter-btn.active { background: var(--purple); border-color: var(--purple); color: var(--white); }
-  .syrup-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.5rem; }
-  .syrup-card {
-    background: var(--white); border-radius: var(--radius-lg);
-    border: 1.5px solid var(--gray-200);
-    overflow: hidden; transition: all 0.25s;
-    display: flex; flex-direction: column;
-  }
-  .syrup-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: transparent; }
-  .syrup-card-color-bar { height: 5px; }
-  .classic .syrup-card-color-bar { background: linear-gradient(90deg, var(--purple), var(--purple-light)); }
-  .fruit .syrup-card-color-bar { background: linear-gradient(90deg, var(--teal), #0DD6B8); }
-  .dessert .syrup-card-color-bar { background: linear-gradient(90deg, #E8A020, #F5C842); }
-  .syrup-card-body { padding: 1.5rem; flex: 1; display: flex; flex-direction: column; }
-  .syrup-card-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 0.5rem; }
-  .syrup-emoji { font-size: 2.2rem; margin-bottom: 0.4rem; display: block; }
-  .sugar-free-badge { background: var(--lime); color: var(--gray-900); font-size: 0.62rem; font-weight: 700; padding: 0.2rem 0.6rem; border-radius: 100px; text-transform: uppercase; letter-spacing: 0.05em; white-space: nowrap; }
-  .syrup-category-tag { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 0.3rem; }
-  .classic .syrup-category-tag { color: var(--purple); }
-  .fruit .syrup-category-tag { color: var(--teal-dark); }
-  .dessert .syrup-category-tag { color: #C4880A; }
-  .syrup-name { font-family: var(--font-display); font-size: 1.3rem; color: var(--gray-900); font-weight: 700; margin-bottom: 0.75rem; }
-  .syrup-ingr-label { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gray-700); margin-bottom: 0.3rem; }
-  .syrup-ingr-list { font-size: 0.82rem; color: var(--gray-500); line-height: 1.5; flex: 1; margin-bottom: 1.25rem; }
-  .syrup-card-footer { display: flex; align-items: center; justify-content: space-between; padding-top: 1rem; border-top: 1px solid var(--gray-100); }
-  .syrup-price { font-family: var(--font-display); font-size: 1.6rem; color: var(--purple); font-weight: 700; }
-  .syrup-size { font-size: 0.72rem; color: var(--gray-500); }
-  .syrup-hidden { display: none; }
-
-  /* ── PAIRINGS ── */
-  #pairings { background: var(--gray-100); }
-  .pairings-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.25rem; }
-  .pairing-card { background: var(--white); border-radius: var(--radius); padding: 1.5rem; border: 1.5px solid var(--gray-200); }
-  .pairing-header { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 1rem; }
-  .pairing-icon { font-size: 1.4rem; }
-  .pairing-name { font-family: var(--font-display); font-size: 1.05rem; color: var(--gray-900); font-weight: 700; }
-  .pairing-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-  .pairing-tag { background: var(--gray-100); color: var(--purple); font-size: 0.78rem; font-weight: 500; padding: 0.3rem 0.75rem; border-radius: 100px; border: 1px solid var(--gray-200); transition: all 0.2s; }
-  .pairing-tag:hover { background: var(--purple); color: var(--white); border-color: var(--purple); }
-
-  /* ── RECIPES ── */
-  #recipes { background: var(--white); }
-  .recipe-tabs { display: flex; gap: 0.75rem; margin-bottom: 2.5rem; flex-wrap: wrap; }
-  .recipe-tab { padding: 0.6rem 1.4rem; border-radius: 100px; border: 1.5px solid var(--gray-200); background: var(--white); color: var(--gray-700); font-size: 0.875rem; font-weight: 500; cursor: pointer; transition: all 0.2s; font-family: var(--font-body); display: flex; align-items: center; gap: 0.4rem; }
-  .recipe-tab:hover { border-color: var(--teal); color: var(--teal-dark); }
-  .recipe-tab.active { background: var(--teal); border-color: var(--teal); color: var(--white); }
-  .recipe-panel { display: none; }
-  .recipe-panel.active { display: block; }
-  .recipe-placeholder { background: var(--gray-100); border-radius: var(--radius-lg); border: 2px dashed var(--gray-200); padding: 4rem 2rem; text-align: center; }
-  .recipe-placeholder .rp-icon { font-size: 3rem; margin-bottom: 1rem; }
-  .recipe-placeholder h3 { font-family: var(--font-display); font-size: 1.4rem; color: var(--gray-700); margin-bottom: 0.5rem; }
-  .recipe-placeholder p { color: var(--gray-500); font-size: 0.875rem; }
-
-  /* ── RECIPE CARDS ── */
-  .recipe-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.25rem; }
-  .recipe-card { background: var(--white); border-radius: var(--radius-lg); border: 1.5px solid var(--gray-200); overflow: hidden; transition: all 0.25s; }
-  .recipe-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); border-color: transparent; }
-  .recipe-card-top { padding: 1.5rem 1.5rem 0; }
-  .recipe-card-tag { display: inline-block; font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; padding: 0.2rem 0.65rem; border-radius: 100px; margin-bottom: 0.65rem; }
-  .recipe-card-title { font-family: var(--font-display); font-size: 1.2rem; color: var(--gray-900); font-weight: 700; margin-bottom: 0.3rem; }
-  .recipe-card-syrup { font-size: 0.78rem; color: var(--purple); font-weight: 600; margin-bottom: 1rem; }
-  .recipe-divider { border: none; border-top: 1px solid var(--gray-100); margin: 0 1.5rem; }
-  .recipe-card-body { padding: 1rem 1.5rem 1.5rem; }
-  .recipe-section-label { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gray-700); margin-bottom: 0.5rem; margin-top: 0.75rem; }
-  .recipe-section-label:first-child { margin-top: 0; }
-  .recipe-ingr-list { list-style: none; padding: 0; }
-  .recipe-ingr-list li { font-size: 0.85rem; color: var(--gray-700); padding: 0.2rem 0; padding-left: 1rem; position: relative; }
-  .recipe-ingr-list li::before { content: '•'; position: absolute; left: 0; color: var(--teal); font-weight: 700; }
-  .recipe-steps-list { list-style: none; padding: 0; counter-reset: steps; }
-  .recipe-steps-list li { font-size: 0.85rem; color: var(--gray-700); padding: 0.3rem 0 0.3rem 1.75rem; position: relative; counter-increment: steps; }
-  .recipe-steps-list li::before { content: counter(steps); position: absolute; left: 0; background: var(--purple); color: var(--white); font-size: 0.65rem; font-weight: 700; width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; top: 5px; }
-  .recipe-note { background: var(--gray-100); border-radius: var(--radius); padding: 0.75rem 1rem; font-size: 0.8rem; color: var(--gray-700); margin-top: 0.75rem; line-height: 1.5; border-left: 3px solid var(--teal); }
-  .recipe-tip { background: #FFF8E8; border-radius: var(--radius); padding: 0.75rem 1rem; font-size: 0.8rem; color: #7A5500; margin-top: 0.75rem; line-height: 1.5; border-left: 3px solid #F5C842; }
-
-  .recipe-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; }
-  .recipe-card { background: var(--white); border-radius: var(--radius-lg); border: 1.5px solid var(--gray-200); padding: 1.75rem; transition: all 0.25s; display: flex; flex-direction: column; }
-  .recipe-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: transparent; }
-  .recipe-card-emoji { font-size: 2rem; margin-bottom: 0.4rem; display: block; }
-  .recipe-card-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 0.75rem; }
-  .recipe-card-tag { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; padding: 0.2rem 0.65rem; border-radius: 100px; }
-  .recipe-card-tag.coffee { background: #FDF0DC; color: #9B6A00; }
-  .recipe-card-tag.mocktail { background: #E8F8F5; color: #0A7A78; }
-  .recipe-card-tag.cocktail { background: #F3E8FC; color: #6B1FA8; }
-  .recipe-card-tag.hot { background: #FEF0E8; color: #A84A1F; }
-  .recipe-card-name { font-family: var(--font-display); font-size: 1.2rem; color: var(--gray-900); font-weight: 700; margin-bottom: 0.3rem; }
-  .recipe-card-syrup { font-size: 0.78rem; color: var(--purple); font-weight: 600; margin-bottom: 0.75rem; }
-  .recipe-section-label { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gray-700); margin-bottom: 0.4rem; margin-top: 0.75rem; }
-  .recipe-ingredients { list-style: none; }
-  .recipe-ingredients li { font-size: 0.84rem; color: var(--gray-500); padding: 0.3rem 0; border-bottom: 0.5px solid var(--gray-100); display: flex; align-items: flex-start; gap: 0.5rem; line-height: 1.4; }
-  .recipe-ingredients li::before { content: '•'; color: var(--teal); font-weight: 700; flex-shrink: 0; }
-  .recipe-steps { list-style: none; counter-reset: steps; }
-  .recipe-steps li { font-size: 0.84rem; color: var(--gray-500); padding: 0.35rem 0; border-bottom: 0.5px solid var(--gray-100); display: flex; align-items: flex-start; gap: 0.6rem; line-height: 1.5; counter-increment: steps; }
-  .recipe-steps li::before { content: counter(steps); background: var(--purple); color: var(--white); font-size: 0.65rem; font-weight: 700; min-width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
-  .recipe-tip { background: var(--gray-100); border-radius: var(--radius); padding: 0.75rem 1rem; font-size: 0.8rem; color: var(--gray-700); line-height: 1.5; margin-top: 0.75rem; border-left: 3px solid var(--teal); }
-  .recipe-tip strong { color: var(--teal-dark); }
-
-  /* ── FIND US ── */
-  #findus {
-    background: linear-gradient(135deg, var(--purple-dark) 0%, var(--purple) 100%);
-    position: relative; overflow: hidden;
-  }
-  #findus::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 75% 50%, rgba(10,191,188,0.2) 0%, transparent 60%); }
-  .findus-inner { position: relative; z-index: 1; max-width: 900px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
-  .findus-text .section-eyebrow { color: var(--teal); }
-  .findus-text .section-title { color: var(--white); margin-bottom: 1rem; }
-  .findus-text p { color: rgba(255,255,255,0.72); font-size: 0.95rem; line-height: 1.7; margin-bottom: 1.5rem; }
-  .co-badge { display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(168,230,61,0.15); border: 1px solid rgba(168,230,61,0.3); color: var(--lime); font-size: 0.78rem; font-weight: 600; padding: 0.4rem 1rem; border-radius: 100px; margin-bottom: 1.5rem; }
-  .contact-cards { display: flex; flex-direction: column; gap: 1rem; }
-  .contact-card { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15); border-radius: var(--radius); padding: 1.25rem 1.5rem; display: flex; align-items: center; gap: 1rem; text-decoration: none; transition: all 0.2s; }
-  .contact-card:hover { background: rgba(255,255,255,0.18); transform: translateX(4px); }
-  .contact-icon { font-size: 1.5rem; }
-  .contact-label { font-size: 0.7rem; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600; }
-  .contact-value { color: var(--white); font-size: 0.95rem; font-weight: 500; }
-
-  /* ── DISCLAIMER ── */
-  #disclaimer { background: var(--gray-900); padding: 2.5rem 2rem; }
-  .disclaimer-inner { max-width: 780px; margin: 0 auto; text-align: center; }
-  .disclaimer-inner h3 { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: var(--teal); margin-bottom: 1rem; }
-  .disclaimer-box { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: var(--radius); padding: 1.25rem 1.5rem; font-size: 0.82rem; color: rgba(255,255,255,0.55); line-height: 1.7; text-align: left; margin-bottom: 1rem; }
-  .disclaimer-inner p { font-size: 0.8rem; color: rgba(255,255,255,0.4); line-height: 1.7; }
-
-  /* ── FOOTER ── */
-  footer { background: var(--gray-900); border-top: 1px solid rgba(255,255,255,0.06); padding: 1.5rem 2rem; text-align: center; }
-  footer p { font-size: 0.78rem; color: rgba(255,255,255,0.28); }
-  footer a { color: var(--teal); text-decoration: none; }
-
-  /* ── RESPONSIVE ── */
-  @media (max-width: 768px) {
-    .nav-links { display: none; }
-    nav { padding: 0 1rem; }
-    .findus-inner { grid-template-columns: 1fr; gap: 2rem; }
-    .feed-grid { grid-template-columns: 1fr; }
-    .syrup-grid { grid-template-columns: 1fr; }
-    .pricing-grid { grid-template-columns: repeat(2,1fr); }
-  }
-
-  /* ── ANIMATIONS ── */
-  @keyframes fadeUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
-  .hero-content > * { animation: fadeUp 0.6s ease both; }
-  .hero-content > *:nth-child(1) { animation-delay: 0.1s; }
-  .hero-content > *:nth-child(2) { animation-delay: 0.2s; }
-  .hero-content > *:nth-child(3) { animation-delay: 0.3s; }
-  .hero-content > *:nth-child(4) { animation-delay: 0.4s; }
 </style>
 </head>
 <body>
 
-<!-- NAV -->
-<nav>
-  <a href="#hero" class="nav-logo">Dakota's Craft Syrups</a>
-  <ul class="nav-links">
-    <li><a href="#feed">Feed</a></li>
-    <li><a href="#syrups">Syrups</a></li>
-    <li><a href="#pairings">Pairings</a></li>
-    <li><a href="#recipes">Recipes</a></li>
-    <li><a href="#findus">Find Us</a></li>
-  </ul>
-</nav>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <nav class="wrap nav" aria-label="Main">
+    <a href="#main" class="logo"><img src="images/logo.png" alt="" width="44" height="44">Dakota's Craft Syrups</a>
+    <div class="nav-right">
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#menu">Flavors &amp; pricing</a></li>
+        <li><a href="#order">How to order</a></li>
+        <li><a href="#recipes">Drink ideas</a></li>
+      </ul>
+      <a href="#order" class="btn btn-sm">Order</a>
+      <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+</header>
 
-<!-- HERO -->
-<section id="hero">
-  <div class="hero-content">
-    <div class="hero-badge">🏔️ Handcrafted in Colorado Springs, CO</div>
-    <h1 class="hero-title">Dakota's Craft<br><span>Syrups</span></h1>
-    <p class="hero-tagline">Because every drink deserves a little something extra.</p>
-    <div class="hero-ctas">
-      <a href="#feed" class="btn-primary">See What's New</a>
-      <a href="#syrups" class="btn-outline">Our Syrups</a>
+<main id="main">
+
+<div class="hero">
+  <div class="hero-text">
+    <h1>Craft syrups, made by hand in <i>Colorado Springs.</i></h1>
+    <p>Because every drink deserves a little something extra. Dozens of flavors for your coffee, sodas, mocktails and cocktails, with seasonal and sugar free options.</p>
+    <div class="hero-actions">
+      <a href="#order" class="btn">Send an order request</a>
+      <a href="#menu" class="link">See all flavors</a>
     </div>
   </div>
-</section>
-
-<!-- NOTICE -->
-<div id="cottage-notice">
-  <div class="cottage-notice-inner">
-    <p><strong>Colorado Direct Sales Only</strong> — Dakota's Craft Syrups operates under the Colorado Cottage Foods Act. All sales are direct within Colorado only.</p>
-  </div>
-</div>
-
-<!-- FEED -->
-<section id="feed">
-  <div class="section-inner">
-    <div class="section-header">
-      <div class="section-eyebrow">Latest from Dakota</div>
-      <h2 class="section-title">What we've been making</h2>
-      <p class="section-subtitle">Fresh drinks, new syrups, and inspiration from our kitchen to yours.</p>
-    </div>
-
-    <div class="feed-grid">
-
-      <!-- POST 1: Toasted Marshmallow Cream Soda -->
-      <div class="feed-card">
-        <img class="feed-card-img" src="images/IMG_4530.jpeg" alt="Toasted Marshmallow Cream Soda with IBC Cream Soda" loading="lazy">
-        <div class="feed-card-body">
-          <span class="feed-card-tag tag-dirty-soda">Dirty Soda</span>
-          <h3 class="feed-card-title">Toasted Marshmallow Cream Soda</h3>
-          <p class="feed-card-desc">Our Toasted Marshmallow Syrup paired with IBC Cream Soda over ice. Sweet, caramelized, and absolutely dreamy. This one sells itself.</p>
-          <p class="feed-card-syrup">🍶 Toasted Marshmallow Syrup</p>
-        </div>
-      </div>
-
-      <!-- POST 2: Churro Cold Brew -->
-      <div class="feed-card">
-        <img class="feed-card-img" src="images/IMG_4550.jpeg" alt="Churro Cold Brew with cold foam" loading="lazy">
-        <div class="feed-card-body">
-          <span class="feed-card-tag tag-coffee">Coffee</span>
-          <h3 class="feed-card-title">Churro Cold Brew</h3>
-          <p class="feed-card-desc">Cold brew topped with a churro-spiced cold foam made with our Churro Syrup. Cinnamon, brown sugar, vanilla — all the flavors of a churro in your morning coffee.</p>
-          <p class="feed-card-syrup">🍶 Churro Syrup</p>
-        </div>
-      </div>
-
-      <!-- POST 3: Dragon Fruit Mocktail -->
-      <div class="feed-card">
-        <img class="feed-card-img" src="images/IMG_3563.jpeg" alt="Dragon Fruit Mocktail in a sugared coupe glass" loading="lazy">
-        <div class="feed-card-body">
-          <span class="feed-card-tag tag-mocktail">Mocktail</span>
-          <h3 class="feed-card-title">Dragon Fruit Mocktail</h3>
-          <p class="feed-card-desc">Vibrant and stunning — Dragon Fruit Syrup with fresh lime juice and sparkling water in a sugar-rimmed coupe glass. Almost too pretty to drink. Almost.</p>
-          <p class="feed-card-syrup">🍶 Dragon Fruit Syrup</p>
-        </div>
-      </div>
-
-      <!-- POST 4: Blue Hawaiian Mocktail -->
-      <div class="feed-card">
-        <img class="feed-card-img" src="images/IMG_3697.jpeg" alt="Blue Hawaiian Mocktail with coconut syrup" loading="lazy">
-        <div class="feed-card-body">
-          <span class="feed-card-tag tag-mocktail">Mocktail</span>
-          <h3 class="feed-card-title">Blue Hawaiian Mocktail</h3>
-          <p class="feed-card-desc">A tropical escape in a glass. Our Coconut Syrup paired with Blue Curaçao syrup over ice. Refreshing, bright, and vacation-ready.</p>
-          <p class="feed-card-syrup">🍶 Coconut Syrup</p>
-        </div>
-      </div>
-
-      <!-- POST 5: Brown Sugar Vanilla Mocktail -->
-      <div class="feed-card">
-        <img class="feed-card-img" src="images/IMG_4005.jpeg" alt="Brown Sugar Vanilla sparkling mocktail" loading="lazy">
-        <div class="feed-card-body">
-          <span class="feed-card-tag tag-mocktail">Mocktail</span>
-          <h3 class="feed-card-title">Brown Sugar Vanilla Sparkler</h3>
-          <p class="feed-card-desc">Brown Sugar Vanilla Syrup with fresh lemon juice and sparkling water over ice with a sugared rim. Simple, elegant, and endlessly refreshing.</p>
-          <p class="feed-card-syrup">🍶 Brown Sugar Vanilla Syrup</p>
-        </div>
-      </div>
-
-      <!--
-        ═══════════════════════════════════════════════════
-        HOW TO ADD A NEW POST:
-        Copy the block below, fill in your details, and
-        paste it before this comment. Upload your photo
-        to the /images folder in GitHub.
-        ═══════════════════════════════════════════════════
-
-      <div class="feed-card">
-        <img class="feed-card-img" src="images/YOUR-PHOTO-NAME.jpg" alt="Description of photo" loading="lazy">
-        <div class="feed-card-body">
-          <span class="feed-card-tag tag-mocktail">Mocktail</span>
-          TAGS: tag-coffee | tag-mocktail | tag-cocktail | tag-dirty-soda | tag-syrup | tag-hot
-          <h3 class="feed-card-title">Drink Name Here</h3>
-          <p class="feed-card-desc">Short description of the drink and what makes it special.</p>
-          <p class="feed-card-syrup">🍶 Syrup Name Here</p>
-        </div>
-      </div>
-      -->
-
-    </div>
-  </div>
-</section>
-
-<!-- PRICING -->
-<div id="pricing">
-  <div class="pricing-header">
-    <div class="section-eyebrow" style="display:inline-block">Pricing</div>
-    <h2 class="section-title" style="margin-bottom:0.25rem">Simple, straightforward pricing</h2>
-    <p style="color:var(--gray-500);font-size:0.9rem">All syrups are 8 fl oz bottles. Save more when you bundle.</p>
-  </div>
-  <div class="pricing-grid">
-    <div class="price-card">
-      <p class="bottles">1 Bottle</p>
-      <p class="amount">$10</p>
-      <p class="per-bottle">$10.00 per bottle</p>
-    </div>
-    <div class="price-card">
-      <p class="bottles">2 Bottles</p>
-      <p class="amount">$18</p>
-      <p class="per-bottle">$9.00 per bottle</p>
-      <p class="savings">Save $2</p>
-    </div>
-    <div class="price-card">
-      <p class="bottles">3 Bottles</p>
-      <p class="amount">$25</p>
-      <p class="per-bottle">$8.33 per bottle</p>
-      <p class="savings">Save $5</p>
-    </div>
-    <div class="price-card featured">
-      <span class="best-badge">Best Value</span>
-      <p class="bottles">4 Bottles</p>
-      <p class="amount">$32</p>
-      <p class="per-bottle">$8.00 per bottle</p>
-      <p class="savings">Save $8</p>
-    </div>
+  <div class="hero-img">
+    <!-- PHOTO: the market table shot. Swap by uploading a new images/hero.jpg -->
+    <img src="images/hero.jpg" alt="Bottles of Dakota's Craft Syrups lined up on a market table beside a featured-flavors sign">
   </div>
 </div>
 
-<!-- SYRUPS -->
-<section id="syrups">
-  <div class="section-inner">
-    <div class="section-header">
-      <div class="section-eyebrow">Our Syrups</div>
-      <h2 class="section-title">Small batch. Big flavor.</h2>
-      <p class="section-subtitle">26 handcrafted flavors made in small batches with quality ingredients. Available in 8 fl oz bottles.</p>
-    </div>
-    <div class="syrup-filters">
-      <button class="filter-btn active" onclick="filterSyrups('all',this)">All Syrups</button>
-      <button class="filter-btn" onclick="filterSyrups('classic',this)">Classic</button>
-      <button class="filter-btn" onclick="filterSyrups('fruit',this)">Fruit</button>
-      <button class="filter-btn" onclick="filterSyrups('dessert',this)">Dessert Inspired</button>
-      <button class="filter-btn" onclick="filterSyrupsSF(this)">🌱 Sugar Free</button>
-    </div>
-    <div class="syrup-grid">
+<div class="notice"><strong>Colorado Direct Sales Only</strong> — Dakota's Craft Syrups operates under the Colorado Cottage Foods Act. All sales are direct within Colorado only.</div>
 
-      <!-- CLASSIC -->
-      <div class="syrup-card classic" data-cat="classic">
-        <div class="syrup-card-color-bar"></div>
-        <div class="syrup-card-body">
-          <span class="syrup-emoji">🍬</span>
-          <div class="syrup-card-top"><div><p class="syrup-category-tag">Classic</p><h3 class="syrup-name">Classic Simple Syrup</h3></div></div>
-          <p class="syrup-ingr-label">Ingredients</p>
-          <p class="syrup-ingr-list">Sugar, water</p>
-          <div class="syrup-card-footer"><div><p class="syrup-price">$10</p><p class="syrup-size">8 fl oz</p></div></div>
-        </div>
-      </div>
-
-      <div class="syrup-card classic" data-cat="classic">
-        <div class="syrup-card-color-bar"></div>
-        <div class="syrup-card-body">
-          <span class="syrup-emoji">🌿</span>
-          <div class="syrup-card-top"><div><p class="syrup-category-tag">Classic</p><h3 class="syrup-name">Vanilla</h3></div></div>
-          <p class="syrup-ingr-label">Ingredients</p>
-          <p class="syrup-ingr-list">Sugar, water, vanilla extract</p>
-          <div class="syrup-card-footer"><div><p class="syrup-price">$10</p><p class="syrup-size">8 fl oz</p></div></div>
-        </div>
-      </div>
-
-      <div class="syrup-card classic" data-cat="classic">
-        <div class="syrup-card-color-bar"></div>
-        <div class="syrup-card-body">
-          <span class="syrup-emoji">🫘</span>
-          <div class="syrup-card-top"><div><p class="syrup-category-tag">Classic</p><h3 class="syrup-name">Vanilla Bean</h3></div></div>
-          <p class="syrup-ingr-label">Ingredients</p>
-          <p class="syrup-ingr-list">Sugar, water, vanilla bean paste, vanilla extract</p>
-          <div class="syrup-card-footer"><div><p class="syrup-price">$10</p><p class="syrup-size">8 fl oz</p></div></div>
-        </div>
-      </div>
-
-      <div class="syrup-card classic" data-cat="classic">
-        <div class="syrup-card-color-bar"></div>
-        <div class="syrup-card-body">
-          <span class="syrup-emoji">🤎</span>
-          <div class="syrup-card-top"><div><p class="syrup-category-tag">Classic</p><h3 class="syrup-name">Brown Sugar Vanilla</h3></div></div>
-          <p class="syrup-ingr-label">Ingredients</p>
-          <p class="syrup-ingr-list">Sugar, water, molasses, vanilla extract</p>
-          <div class="syrup-card-footer"><div><p class="syrup-price">$10</p><p class="syrup-size">8 fl oz</p></div></div>
-        </div>
-      </div>
-
-      <div class="syrup-card classic" data-cat="classic">
-        <div class="syrup-card-color-bar"></div>
-        <div class="syrup-card-body">
-          <span class="syrup-emoji">🌱</span>
-          <div class="syrup-card-top">
-            <div><p class="syrup-category-tag">Classic</p><h3 class="syrup-name">Sugar Free Vanilla</h3></div>
-            <span class="sugar-free-badge">Sugar Free</span>
-          </div>
-          <p class="syrup-ingr-label">Ingredients</p>
-          <p class="syrup-ingr-list">Water, Truvia stevia leaf sweetener, vanilla extract</p>
-          <div class="syrup-card-footer"><div><p class="syrup-price">$10</p><p class="syrup-size">8 fl oz</p></div></div>
-        </div>
-      </div>
-
-      <div class="syrup-card classic" data-cat="classic">
-        <div class="syrup-card-color-bar"></div>
-        <div class="syrup-card-body">
-          <span class="syrup-emoji">🍮</span>
-          <div class="syrup-card-top">
-            <div><p class="syrup-category-tag">Classic</p><h3 class="syrup-name">Sugar Free Caramel</h3></div>
-            <span class="sugar-free-badge">Sugar Free</span>
-          </div>
-          <p class="syrup-ingr-label">Ingredients</p>
-          <p class="syrup-ingr-list">Water, Truvia stevia leaf sweetener, caramel extract</p>
-          <div class="syrup-card-footer"><div><p class="syrup-price">$10</p><p class="syrup-size">8 fl oz</p></div></div>
-        </div>
-      </div>
-
-      <div class="syrup-card classic" data-cat="classic">
-        <div class="syrup-card-color-bar"></div>
-        <div class="syrup-card-body">
-          <span class="syrup-emoji">🥥</span>
-          <div class="syrup-card-top">
-            <div><p class="syrup-category-tag">Classic</p><h3 class="syrup-name">Sugar Free Coconut</h3></div>
-            <span class="sugar-free-badge">Sugar Free</span>
-          </div>
-          <p class="syrup-ingr-label">Ingredients</p>
-          <p class="syrup-ingr-list">Water, Truvia stevia leaf sweetener, unsweetened coconut</p>
-          <div class="syrup-card-footer"><div><p class="syrup-price">$10</p><p class="syrup-size">8 fl oz</p></div></div>
-        </div>
-      </div>
-
-      <div class="syrup-card classic" data-cat="classic">
-        <div class="syrup-card-color-bar"></div>
-        <div class="syrup-card-body">
-          <span class="syrup-emoji">🤎</span>
-          <div class="syrup-card-top">
-            <div><p class="syrup-category-tag">Classic</p><h3 class="syrup-name">Sugar Free Brown Sugar Cinnamon</h3></div>
-            <span class="sugar-free-badge">Sugar Free</span>
-          </div>
-          <p class="syrup-ingr-label">Ingredients</p>
-          <p class="syrup-ingr-list">Water, Truvia stevia leaf sweetener, molasses, cinnamon</p>
-          <div class="syrup-card-footer"><div><p class="syrup-price">$10</p><p class="syrup-size">8 fl oz</p></div></div>
-        </div>
-      </div>
-
-      <div class="syrup-card classic" data-cat="classic">
-        <div class="syrup-card-color-bar"></div>
-        <div class="syrup-card-body">
-          <span class="syrup-emoji">🍪</span>
-          <div class="syrup-card-top">
-            <div><p class="syrup-category-tag">Classic</p><h3 class="syrup-name">Sugar Free Sugar Cookie</h3></div>
-            <span class="sugar-free-badge">Sugar Free</span>
-          </div>
-          <p class="syrup-ingr-label">Ingredients</p>
-          <p class="syrup-ingr-list">Water, Truvia stevia leaf sweetener, vanilla extract, almond extract</p>
-          <div class="syrup-card-footer"><div><p class="syrup-price">$10</p><p class="syrup-size">8 fl oz</p></div></div>
-        </div>
-      </div>
-
-      <div class="syrup-card classic" data-cat="classic">
-        <div class="syrup-card-color-bar"></div>
-        <div class="syrup-card-body">
-          <span class="syrup-emoji">🎃</span>
-          <div class="syrup-card-top">
-            <div><p class="syrup-category-tag">Classic</p><h3 class="syrup-name">Sugar Free Pumpkin Spice</h3></div>
-            <span class="sugar-free-badge">Sugar Free</span>
-          </div>
-          <p class="syrup-ingr-label">Ingredients</p>
-          <p class="syrup-ingr-list">Water, Truvia stevia leaf sweetener, pumpkin pie spice</p>
-          <div class="syrup-card-footer"><div><p class="syrup-price">$10</p><p class="syrup-size">8 fl oz</p></div></div>
-        </div>
-      </div>
-
-      <div class="syrup-card classic" data-cat="classic">
-        <div class="syrup-card-color-bar"></div>
-        <div class="syrup-card-body">
-          <span class="syrup-emoji">🍌</span>
-          <div class="syrup-card-top">
-            <div><p class="syrup-category-tag">Classic</p><h3 class="syrup-name">Sugar Free Banana Bread</h3></div>
-            <span class="sugar-free-badge">Sugar Free</span>
-          </div>
-          <p class="syrup-ingr-label">Ingredients</p>
-          <p class="syrup-ingr-list">Water, Truvia stevia leaf sweetener, vanilla extract, Dolce Flav banana extract</p>
-          <div class="syrup-card-footer"><div><p class="syrup-price">$10</p><p class="syrup-size">8 fl oz</p></div></div>
-        </div>
-      </div>
-
-      <div class="syrup-card classic" data-cat="classic">
-        <div class="syrup-card-color-bar"></div>
-        <div class="syrup-card-body">
-          <span class="syrup-emoji">🍎</span>
-          <div class="syrup-card-top">
-            <div><p class="syrup-category-tag">Classic</p><h3 class="syrup-name">Sugar Free Apple Pie</h3></div>
-            <span class="sugar-free-badge">Sugar Free</span>
-          </div>
-          <p class="syrup-ingr-label">Ingredients</p>
-          <p class="syrup-ingr-list">Water, Truvia stevia leaf sweetener, vanilla extract, Dolce Flav apple extract</p>
-          <div class="syrup-card-footer"><div><p class="syrup-price">$10</p><p class="syrup-size">8 fl oz</p></div></div>
-        </div>
-      </div>
-
-      <!-- FRUIT -->
-      <div class="syrup-card fruit" data-cat="fruit">
-        <div class="syrup-card-color-bar"></div>
-        <div class="syrup-card-body">
-          <span class="syrup-emoji">🍓</span>
-          <div class="syrup-card-top"><div><p class="syrup-category-tag">Fruit</p><h3 class="syrup-name">Strawberry</h3></div></div>
-          <p class="syrup-ingr-label">Ingredients</p>
-          <p class="syrup-ingr-list">Strawberries, sugar, water</p>
-          <div class="syrup-card-footer"><div><p class="syrup-price">$10</p><p class="syrup-size">8 fl oz</p></div></div>
-        </div>
-      </div>
-
-      <div class="syrup-card fruit" data-cat="fruit">
-        <div class="syrup-card-color-bar"></div>
-        <div class="syrup-card-body">
-          <span class="syrup-emoji">🫐</span>
-          <div class="syrup-card-top"><div><p class="syrup-category-tag">Fruit</p><h3 class="syrup-name">Blueberry</h3></div></div>
-          <p class="syrup-ingr-label">Ingredients</p>
-          <p class="syrup-ingr-list">Blueberries, sugar, water</p>
-          <div class="syrup-card-footer"><div><p class="syrup-price">$10</p><p class="syrup-size">8 fl oz</p></div></div>
-        </div>
-      </div>
-
-      <div class="syrup-card fruit" data-cat="fruit">
-        <div class="syrup-card-color-bar"></div>
-        <div class="syrup-card-body">
-          <span class="syrup-emoji">🍇</span>
-          <div class="syrup-card-top"><div><p class="syrup-category-tag">Fruit</p><h3 class="syrup-name">Raspberry</h3></div></div>
-          <p class="syrup-ingr-label">Ingredients</p>
-          <p class="syrup-ingr-list">Raspberries, sugar, water</p>
-          <div class="syrup-card-footer"><div><p class="syrup-price">$10</p><p class="syrup-size">8 fl oz</p></div></div>
-        </div>
-      </div>
-
-      <div class="syrup-card fruit" data-cat="fruit">
-        <div class="syrup-card-color-bar"></div>
-        <div class="syrup-card-body">
-          <span class="syrup-emoji">🍒</span>
-          <div class="syrup-card-top"><div><p class="syrup-category-tag">Fruit</p><h3 class="syrup-name">Dark Cherry</h3></div></div>
-          <p class="syrup-ingr-label">Ingredients</p>
-          <p class="syrup-ingr-list">Dark cherries, sugar, water</p>
-          <div class="syrup-card-footer"><div><p class="syrup-price">$10</p><p class="syrup-size">8 fl oz</p></div></div>
-        </div>
-      </div>
-
-      <div class="syrup-card fruit" data-cat="fruit">
-        <div class="syrup-card-color-bar"></div>
-        <div class="syrup-card-body">
-          <span class="syrup-emoji">🐉</span>
-          <div class="syrup-card-top"><div><p class="syrup-category-tag">Fruit</p><h3 class="syrup-name">Dragon Fruit</h3></div></div>
-          <p class="syrup-ingr-label">Ingredients</p>
-          <p class="syrup-ingr-list">Dragon fruit, sugar, water</p>
-          <div class="syrup-card-footer"><div><p class="syrup-price">$10</p><p class="syrup-size">8 fl oz</p></div></div>
-        </div>
-      </div>
-
-      <div class="syrup-card fruit" data-cat="fruit">
-        <div class="syrup-card-color-bar"></div>
-        <div class="syrup-card-body">
-          <span class="syrup-emoji">🍓🫐🍇</span>
-          <div class="syrup-card-top"><div><p class="syrup-category-tag">Fruit</p><h3 class="syrup-name">Mixed Berry</h3></div></div>
-          <p class="syrup-ingr-label">Ingredients</p>
-          <p class="syrup-ingr-list">Raspberries, blueberries, strawberries, sugar, water</p>
-          <div class="syrup-card-footer"><div><p class="syrup-price">$10</p><p class="syrup-size">8 fl oz</p></div></div>
-        </div>
-      </div>
-
-      <!-- DESSERT INSPIRED -->
-      <div class="syrup-card dessert" data-cat="dessert">
-        <div class="syrup-card-color-bar"></div>
-        <div class="syrup-card-body">
-          <span class="syrup-emoji">🔥</span>
-          <div class="syrup-card-top"><div><p class="syrup-category-tag">Dessert Inspired</p><h3 class="syrup-name">Toasted Marshmallow</h3></div></div>
-          <p class="syrup-ingr-label">Ingredients</p>
-          <p class="syrup-ingr-list">Marshmallows, sugar, water, vanilla extract</p>
-          <div class="syrup-card-footer"><div><p class="syrup-price">$10</p><p class="syrup-size">8 fl oz</p></div></div>
-        </div>
-      </div>
-
-      <div class="syrup-card dessert" data-cat="dessert">
-        <div class="syrup-card-color-bar"></div>
-        <div class="syrup-card-body">
-          <span class="syrup-emoji">🥐</span>
-          <div class="syrup-card-top"><div><p class="syrup-category-tag">Dessert Inspired</p><h3 class="syrup-name">Churro</h3></div></div>
-          <p class="syrup-ingr-label">Ingredients</p>
-          <p class="syrup-ingr-list">Sugar, water, molasses, cinnamon, vanilla extract</p>
-          <div class="syrup-card-footer"><div><p class="syrup-price">$10</p><p class="syrup-size">8 fl oz</p></div></div>
-        </div>
-      </div>
-
-      <div class="syrup-card dessert" data-cat="dessert">
-        <div class="syrup-card-color-bar"></div>
-        <div class="syrup-card-body">
-          <span class="syrup-emoji">🥥</span>
-          <div class="syrup-card-top"><div><p class="syrup-category-tag">Dessert Inspired</p><h3 class="syrup-name">Coconut</h3></div></div>
-          <p class="syrup-ingr-label">Ingredients</p>
-          <p class="syrup-ingr-list">Unsweetened coconut, sugar, water</p>
-          <div class="syrup-card-footer"><div><p class="syrup-price">$10</p><p class="syrup-size">8 fl oz</p></div></div>
-        </div>
-      </div>
-
-      <div class="syrup-card dessert" data-cat="dessert">
-        <div class="syrup-card-color-bar"></div>
-        <div class="syrup-card-body">
-          <span class="syrup-emoji">🎃</span>
-          <div class="syrup-card-top"><div><p class="syrup-category-tag">Dessert Inspired</p><h3 class="syrup-name">Pumpkin Spice</h3></div></div>
-          <p class="syrup-ingr-label">Ingredients</p>
-          <p class="syrup-ingr-list">Sugar, water, pumpkin pie spice</p>
-          <div class="syrup-card-footer"><div><p class="syrup-price">$10</p><p class="syrup-size">8 fl oz</p></div></div>
-        </div>
-      </div>
-
-      <div class="syrup-card dessert" data-cat="dessert">
-        <div class="syrup-card-color-bar"></div>
-        <div class="syrup-card-body">
-          <span class="syrup-emoji">🍪</span>
-          <div class="syrup-card-top"><div><p class="syrup-category-tag">Dessert Inspired</p><h3 class="syrup-name">Sugar Cookie</h3></div></div>
-          <p class="syrup-ingr-label">Ingredients</p>
-          <p class="syrup-ingr-list">Sugar, water, vanilla extract, almond extract</p>
-          <div class="syrup-card-footer"><div><p class="syrup-price">$10</p><p class="syrup-size">8 fl oz</p></div></div>
-        </div>
-      </div>
-
-      <div class="syrup-card dessert" data-cat="dessert">
-        <div class="syrup-card-color-bar"></div>
-        <div class="syrup-card-body">
-          <span class="syrup-emoji">🍌</span>
-          <div class="syrup-card-top"><div><p class="syrup-category-tag">Dessert Inspired</p><h3 class="syrup-name">Banana Bread</h3></div></div>
-          <p class="syrup-ingr-label">Ingredients</p>
-          <p class="syrup-ingr-list">Sugar, water, vanilla extract, Dolce Flav banana extract</p>
-          <div class="syrup-card-footer"><div><p class="syrup-price">$10</p><p class="syrup-size">8 fl oz</p></div></div>
-        </div>
-      </div>
-
-      <div class="syrup-card dessert" data-cat="dessert">
-        <div class="syrup-card-color-bar"></div>
-        <div class="syrup-card-body">
-          <span class="syrup-emoji">🍎</span>
-          <div class="syrup-card-top"><div><p class="syrup-category-tag">Dessert Inspired</p><h3 class="syrup-name">Apple Pie</h3></div></div>
-          <p class="syrup-ingr-label">Ingredients</p>
-          <p class="syrup-ingr-list">Sugar, water, vanilla extract, Dolce Flav apple extract</p>
-          <div class="syrup-card-footer"><div><p class="syrup-price">$10</p><p class="syrup-size">8 fl oz</p></div></div>
-        </div>
-      </div>
-
+<!-- STORY -->
+<section id="about" class="about">
+  <div class="wrap story-grid">
+    <img src="images/about.jpg" alt="Dakota and Jevon smiling in their kitchen, each holding a mocktail" loading="lazy">
+    <div>
+      <p class="kicker">Meet the maker</p>
+      <h2>Hi, I'm Dakota.</h2>
+      <p>When my husband Jevon quit drinking in 2025, social gatherings got tricky. There was almost always alcohol around, and he didn't want to feel the pressure to drink.</p>
+      <p>So I got to work in our kitchen, testing recipe after recipe to make him mocktails that were every bit as good as what everyone else was having, so he never felt left out. Before long those syrups found their way into our morning coffee too, and one flavor kept leading to another.</p>
+      <p>I still make every bottle myself, by hand, a small batch at a time. Whether you're skipping the alcohol, watching your sugar, or just want your latte to taste a little better, I'd love to help you find your new favorite. After all, every drink deserves a little something extra.</p>
+      <p class="sig">— Dakota</p>
+      <a href="#menu" class="link">See the flavors</a>
     </div>
   </div>
 </section>
 
-<!-- PAIRINGS -->
-<section id="pairings">
-  <div class="section-inner">
-    <div class="section-header">
-      <div class="section-eyebrow">What Our Syrups Are Good In</div>
-      <h2 class="section-title">Find your perfect match</h2>
-      <p class="section-subtitle">Not sure which syrup to grab? Here's where each one shines.</p>
+
+<!-- MENU -->
+<section class="menu" id="menu">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Flavors &amp; pricing</h2>
+      <p>Every flavor comes in all three sizes, so try a sample or stock up.</p>
     </div>
-    <div class="pairings-grid">
-      <div class="pairing-card">
-        <div class="pairing-header"><span class="pairing-icon">☕</span><h3 class="pairing-name">Coffee Drinks</h3></div>
-        <div class="pairing-tags">
-          <span class="pairing-tag">Vanilla Bean</span><span class="pairing-tag">Brown Sugar Vanilla</span>
-          <span class="pairing-tag">Toasted Marshmallow</span><span class="pairing-tag">Churro</span>
-          <span class="pairing-tag">Coconut</span><span class="pairing-tag">Vanilla</span>
-          <span class="pairing-tag">Sugar Free Vanilla</span>
+    <div class="prices">
+      <div><b>$10</b><span>8 oz bottle</span></div>
+      <div><b>$5</b><span>4 oz bottle</span></div>
+      <div><b>$2</b><span>1.5 oz sample</span></div>
+    </div>
+    <div class="menu-cols" id="menu-list"></div>
+  </div>
+</section>
+
+
+<!-- ORDER -->
+<section class="order" id="order">
+  <div class="wrap order-grid">
+    <div class="order-intro">
+      <h2>How to order</h2>
+      <ol class="steps">
+        <li><strong>Build your order</strong> with the form. Pick flavors and sizes.</li>
+        <li><strong>Send the request.</strong> Nothing is charged online.</li>
+        <li><strong>Dakota reaches out</strong> to confirm your total, payment, and how you'll get your syrups.</li>
+      </ol>
+      <p class="small muted">Colorado cottage food law means all sales are made directly with Dakota, so there's no online checkout. Have a question instead? Choose "Ask a question" in the form.</p>
+      <p class="small muted">Rather message directly? <a class="link" href="https://www.facebook.com/profile.php?id=61590146597921" target="_blank" rel="noopener">Facebook</a>, <a class="link" href="https://www.instagram.com/dakotascraftsyrups/" target="_blank" rel="noopener">Instagram</a> or <a class="link" href="mailto:dlbutler16@gmail.com">email</a>.</p>
+    </div>
+
+    <div>
+      <form id="order-form" action="https://formspree.io/f/xeakzvvq" method="POST" data-formspree novalidate>
+        <input type="hidden" name="_subject" id="subject-field" value="New syrup order request">
+        <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input type="hidden" name="Order" id="order-field">
+        <input type="hidden" name="Total bottles" id="bottles-field">
+        <input type="hidden" name="Estimated total" id="total-field">
+
+        <div class="mode" role="radiogroup" aria-label="What can Dakota help with?">
+          <label><input type="radio" name="Request type" value="Order" checked> Place an order</label>
+          <label><input type="radio" name="Request type" value="Question"> Ask a question</label>
         </div>
-      </div>
-      <div class="pairing-card">
-        <div class="pairing-header"><span class="pairing-icon">🧃</span><h3 class="pairing-name">Dirty Sodas</h3></div>
-        <div class="pairing-tags">
-          <span class="pairing-tag">Strawberry</span><span class="pairing-tag">Raspberry</span>
-          <span class="pairing-tag">Coconut</span><span class="pairing-tag">Mixed Berry</span>
-          <span class="pairing-tag">Dragon Fruit</span><span class="pairing-tag">Vanilla</span>
-          <span class="pairing-tag">Dark Cherry</span><span class="pairing-tag">Toasted Marshmallow</span>
-        </div>
-      </div>
-      <div class="pairing-card">
-        <div class="pairing-header"><span class="pairing-icon">🍹</span><h3 class="pairing-name">Mocktails</h3></div>
-        <div class="pairing-tags">
-          <span class="pairing-tag">Strawberry</span><span class="pairing-tag">Dragon Fruit</span>
-          <span class="pairing-tag">Mixed Berry</span><span class="pairing-tag">Blueberry</span>
-          <span class="pairing-tag">Raspberry</span><span class="pairing-tag">Dark Cherry</span>
-          <span class="pairing-tag">Brown Sugar Vanilla</span><span class="pairing-tag">Coconut</span>
-        </div>
-      </div>
-      <div class="pairing-card">
-        <div class="pairing-header"><span class="pairing-icon">🍸</span><h3 class="pairing-name">Cocktails</h3></div>
-        <div class="pairing-tags">
-          <span class="pairing-tag">Classic Simple</span><span class="pairing-tag">Raspberry</span>
-          <span class="pairing-tag">Dark Cherry</span><span class="pairing-tag">Strawberry</span>
-          <span class="pairing-tag">Vanilla Bean</span><span class="pairing-tag">Blueberry</span>
-          <span class="pairing-tag">Coconut</span>
-        </div>
-      </div>
-      <div class="pairing-card">
-        <div class="pairing-header"><span class="pairing-icon">🍋</span><h3 class="pairing-name">Lemonades & Refreshers</h3></div>
-        <div class="pairing-tags">
-          <span class="pairing-tag">Strawberry</span><span class="pairing-tag">Raspberry</span>
-          <span class="pairing-tag">Blueberry</span><span class="pairing-tag">Dragon Fruit</span>
-          <span class="pairing-tag">Mixed Berry</span><span class="pairing-tag">Classic Simple</span>
-          <span class="pairing-tag">Brown Sugar Vanilla</span>
-        </div>
-      </div>
-      <div class="pairing-card">
-        <div class="pairing-header"><span class="pairing-icon">🍫</span><h3 class="pairing-name">Hot Drinks</h3></div>
-        <div class="pairing-tags">
-          <span class="pairing-tag">Toasted Marshmallow</span><span class="pairing-tag">Churro</span>
-          <span class="pairing-tag">Brown Sugar Vanilla</span><span class="pairing-tag">Vanilla Bean</span>
-          <span class="pairing-tag">Coconut</span><span class="pairing-tag">Vanilla</span>
-        </div>
+
+        <fieldset id="picker-set">
+          <legend>Your syrups</legend>
+          <div class="builder" id="builder">
+            <div class="b-field b-flavor">
+              <label for="b-flavor">Flavor</label>
+              <select id="b-flavor"></select>
+            </div>
+            <div class="b-field">
+              <span class="b-label">Size</span>
+              <div class="b-sizes" id="b-sizes" role="radiogroup" aria-label="Size"></div>
+            </div>
+            <div class="b-field">
+              <span class="b-label">Qty</span>
+              <div class="b-qty"><button type="button" data-q="-1" aria-label="Less">−</button><output id="b-qty">1</output><button type="button" data-q="1" aria-label="More">+</button></div>
+            </div>
+            <button type="button" class="btn b-add" id="b-add">Add</button>
+          </div>
+          <ul class="order-list" id="order-list" aria-live="polite"></ul>
+          <div class="total" aria-live="polite">
+            <span id="summary-count">No bottles yet</span>
+            <strong id="summary-total">$0</strong>
+          </div>
+          <p class="hint">Dakota will confirm your final total when she reaches out.</p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Your details</legend>
+          <div class="row">
+            <div class="field"><label for="name">Name</label><input type="text" id="name" name="Name" autocomplete="name" required></div>
+            <div class="field"><label for="email">Email</label><input type="email" id="email" name="email" autocomplete="email" required></div>
+          </div>
+          <div class="row">
+            <div class="field"><label for="phone">Phone <span class="opt">(optional)</span></label><input type="tel" id="phone" name="Phone" autocomplete="tel"></div>
+            <div class="field">
+              <label for="contact-pref">Best way to reach you</label>
+              <select id="contact-pref" name="Preferred contact">
+                <option>Email</option><option>Text message</option><option>Phone call</option><option>Facebook message</option><option>Instagram message</option>
+              </select>
+            </div>
+          </div>
+          <div class="field" id="location-field">
+            <label for="location">Your city or area in Colorado</label>
+            <input type="text" id="location" name="Location" placeholder="e.g. Colorado Springs, Monument, Fountain" required>
+          </div>
+          <div class="field">
+            <label for="notes"><span id="notes-label">Anything else?</span> <span class="opt" id="notes-opt">(optional)</span></label>
+            <textarea id="notes" name="Notes"></textarea>
+          </div>
+          <div class="field" id="co-field">
+            <label class="check"><input type="checkbox" name="Colorado resident" value="Yes" id="co-check" required> I'm in Colorado, and I understand this is a request, not a payment.</label>
+          </div>
+        </fieldset>
+
+        <button type="submit" class="btn" id="submit-btn">Send order request</button>
+        <p class="form-error" role="alert"></p>
+        <noscript><p class="form-error">This form needs JavaScript. You can email <a href="mailto:dlbutler16@gmail.com">dlbutler16@gmail.com</a> instead.</p></noscript>
+      </form>
+      <div class="thanks" hidden>
+        <h3>Thank you.</h3>
+        <p>Your request is on its way to Dakota. She'll be in touch to confirm the details.</p>
       </div>
     </div>
   </div>
@@ -863,301 +444,405 @@
 
 <!-- RECIPES -->
 <section id="recipes">
-  <div class="section-inner">
-    <div class="section-header">
-      <div class="section-eyebrow">Recipe Cards</div>
-      <h2 class="section-title">Drinks to make at home</h2>
-      <p class="section-subtitle">Step-by-step recipes using Dakota's Craft Syrups. New recipes added regularly.</p>
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Drink ideas</h2>
+      <p>How Dakota uses her syrups, with easy recipes to make at home. More on the way, so follow along on <a class="link" href="https://www.facebook.com/profile.php?id=61590146597921" target="_blank" rel="noopener">Facebook</a> and <a class="link" href="https://www.instagram.com/dakotascraftsyrups/" target="_blank" rel="noopener">Instagram</a>.</p>
     </div>
-    <div class="recipe-tabs">
-      <button class="recipe-tab active" onclick="showTab('coffee',this)">☕ Coffee</button>
-      <button class="recipe-tab" onclick="showTab('mocktails',this)">🍹 Mocktails</button>
-      <button class="recipe-tab" onclick="showTab('cocktails',this)">🍸 Cocktails</button>
-      <button class="recipe-tab" onclick="showTab('dirty-sodas',this)">🧃 Dirty Sodas</button>
-      <button class="recipe-tab" onclick="showTab('hot-drinks',this)">🍫 Hot Drinks</button>
-      <button class="recipe-tab" onclick="showTab('lemonades',this)">🍋 Lemonades</button>
+    <div class="glass-grid">
+      <figure class="glass"><img src="images/drink-1.jpg" alt="Churro cold brew topped with cold foam" loading="lazy"><figcaption><strong>Churro Cold Brew</strong><span>Churro</span></figcaption></figure>
+      <figure class="glass"><img src="images/drink-2.jpg" alt="Brown Sugar Vanilla sparkler with a sugared rim" loading="lazy"><figcaption><strong>Brown Sugar Vanilla Sparkler</strong><span>Brown Sugar Vanilla</span></figcaption></figure>
+      <figure class="glass"><img src="images/drink-3.jpg" alt="Blue Hawaiian mocktail over ice" loading="lazy"><figcaption><strong>Blue Hawaiian Mocktail</strong><span>Coconut</span></figcaption></figure>
     </div>
+    <h3 class="sub-head">Recipes</h3>
+    <div class="recipes-list">
 
-    <!-- COFFEE TAB -->
-    <div id="tab-coffee" class="recipe-panel active">
-      <div class="recipe-grid">
-
-        <div class="recipe-card">
-          <span class="recipe-card-emoji">☕</span>
-          <div class="recipe-card-top">
-            <div>
-              <h3 class="recipe-card-name">Iced Vanilla Bean Latte or Matcha</h3>
-              <p class="recipe-card-syrup">🍶 Vanilla Bean Syrup</p>
-            </div>
-            <span class="recipe-card-tag coffee">Coffee</span>
-          </div>
-          <p class="recipe-section-label">Ingredients</p>
-          <ul class="recipe-ingredients">
-            <li>1–2 tbsp vanilla bean syrup (adjust to your sweetness preference)</li>
-            <li>1–2 shots of espresso or matcha</li>
-            <li>6–10 oz milk of choice</li>
-            <li>Ice</li>
-          </ul>
-          <p class="recipe-section-label">Instructions</p>
-          <ol class="recipe-steps">
-            <li>Fill a glass with ice.</li>
-            <li>Add vanilla bean syrup to the glass.</li>
-            <li>Pour espresso or matcha over the ice.</li>
-            <li>Top with milk of choice and stir gently.</li>
-          </ol>
-          <div class="recipe-tip"><strong>Add-on tip:</strong> Make a Vanilla Bean Cold Foam! Combine 1 tbsp vanilla bean syrup, 1 tbsp heavy cream, and 1 tbsp 2% milk. Froth or shake until foamy and pour over the top instead of stirring milk in.</div>
+      <details class="recipe">
+        <summary><h3>Iced Vanilla Bean Latte or Matcha</h3><span class="uses">Vanilla Bean</span><span class="tog">+</span></summary>
+        <div class="recipe-body">
+          <div><h4>You'll need</h4><ul><li>1–2 tbsp Vanilla Bean syrup</li><li>1–2 shots espresso or matcha</li><li>6–10 oz milk of choice</li><li>Ice</li></ul></div>
+          <div><h4>Method</h4><ol><li>Fill a glass with ice and add the syrup.</li><li>Pour espresso or matcha over the ice.</li><li>Top with milk and stir gently.</li></ol></div>
+          <p class="tip">For cold foam, froth 1 tbsp Vanilla Bean syrup with 1 tbsp heavy cream and 1 tbsp 2% milk, then pour over the top.</p>
         </div>
+      </details>
 
-        <div class="recipe-card">
-          <span class="recipe-card-emoji">🥤</span>
-          <div class="recipe-card-top">
-            <div>
-              <h3 class="recipe-card-name">Brown Sugar Shaken Espresso</h3>
-              <p class="recipe-card-syrup">🍶 Brown Sugar Vanilla Syrup</p>
-            </div>
-            <span class="recipe-card-tag coffee">Coffee</span>
-          </div>
-          <p class="recipe-section-label">Ingredients</p>
-          <ul class="recipe-ingredients">
-            <li>1–2 tbsp brown sugar vanilla syrup (adjust to your sweetness preference)</li>
-            <li>3–4 shots of espresso</li>
-            <li>⅓ cup milk of choice</li>
-            <li>Ice</li>
-            <li>Cinnamon for topping</li>
-          </ul>
-          <p class="recipe-section-label">Instructions</p>
-          <ol class="recipe-steps">
-            <li>Add espresso and brown sugar vanilla syrup to a cocktail shaker with ice.</li>
-            <li>Shake vigorously for 15–20 seconds until frothy.</li>
-            <li>Strain into a glass over fresh ice.</li>
-            <li>Top with milk of choice and sprinkle with cinnamon.</li>
-          </ol>
+      <details class="recipe">
+        <summary><h3>Brown Sugar Shaken Espresso</h3><span class="uses">Brown Sugar Vanilla</span><span class="tog">+</span></summary>
+        <div class="recipe-body">
+          <div><h4>You'll need</h4><ul><li>1–2 tbsp Brown Sugar Vanilla syrup</li><li>3–4 shots espresso</li><li>⅓ cup milk of choice</li><li>Ice and cinnamon</li></ul></div>
+          <div><h4>Method</h4><ol><li>Shake espresso and syrup with ice for 15–20 seconds.</li><li>Strain over fresh ice.</li><li>Top with milk and a pinch of cinnamon.</li></ol></div>
         </div>
+      </details>
 
-      </div>
-    </div>
-
-    <!-- MOCKTAILS TAB -->
-    <div id="tab-mocktails" class="recipe-panel">
-      <div class="recipe-grid">
-
-        <div class="recipe-card">
-          <span class="recipe-card-emoji">✨</span>
-          <div class="recipe-card-top">
-            <div>
-              <h3 class="recipe-card-name">Brown Sugar Vanilla Fizz</h3>
-              <p class="recipe-card-syrup">🍶 Brown Sugar Vanilla Syrup</p>
-            </div>
-            <span class="recipe-card-tag mocktail">Mocktail</span>
-          </div>
-          <p class="recipe-section-label">Ingredients</p>
-          <ul class="recipe-ingredients">
-            <li>1 tbsp brown sugar vanilla syrup</li>
-            <li>1 tbsp fresh squeezed lemon juice</li>
-            <li>4 oz ginger ale</li>
-            <li>2 oz club soda or sparkling water</li>
-            <li>Ice</li>
-          </ul>
-          <p class="recipe-section-label">Instructions</p>
-          <ol class="recipe-steps">
-            <li>Fill a glass with ice.</li>
-            <li>Add syrup and fresh lemon juice, stir to combine.</li>
-            <li>Pour ginger ale over the ice.</li>
-            <li>Top with club soda or sparkling water. Stir gently and serve.</li>
-          </ol>
-          <div class="recipe-tip"><strong>Make it a cocktail:</strong> Add your alcohol of choice before the soda for a great cocktail version!</div>
+      <details class="recipe">
+        <summary><h3>Brown Sugar Vanilla Fizz</h3><span class="uses">Brown Sugar Vanilla</span><span class="tog">+</span></summary>
+        <div class="recipe-body">
+          <div><h4>You'll need</h4><ul><li>1 tbsp Brown Sugar Vanilla syrup</li><li>1 tbsp fresh lemon juice</li><li>4 oz ginger ale</li><li>2 oz club soda or sparkling water</li><li>Ice</li></ul></div>
+          <div><h4>Method</h4><ol><li>Add syrup and lemon juice to a glass of ice and stir.</li><li>Pour in the ginger ale.</li><li>Top with club soda and stir gently.</li></ol></div>
+          <p class="tip">To make it a cocktail, add your spirit of choice before the soda.</p>
         </div>
+      </details>
 
-        <div class="recipe-card">
-          <span class="recipe-card-emoji">🐉</span>
-          <div class="recipe-card-top">
-            <div>
-              <h3 class="recipe-card-name">Dragon Fruit Fizz</h3>
-              <p class="recipe-card-syrup">🍶 Dragon Fruit Syrup</p>
-            </div>
-            <span class="recipe-card-tag mocktail">Mocktail</span>
-          </div>
-          <p class="recipe-section-label">Ingredients</p>
-          <ul class="recipe-ingredients">
-            <li>1 tbsp dragon fruit syrup</li>
-            <li>½ tbsp fresh lemon juice</li>
-            <li>Lemon lime soda or sparkling water to top</li>
-            <li>Ice</li>
-          </ul>
-          <p class="recipe-section-label">Instructions</p>
-          <ol class="recipe-steps">
-            <li>Fill a glass with ice.</li>
-            <li>Add dragon fruit syrup and lemon juice.</li>
-            <li>Top off with lemon lime soda or sparkling water.</li>
-            <li>Stir gently and serve.</li>
-          </ol>
+      <details class="recipe">
+        <summary><h3>Dragon Fruit Fizz</h3><span class="uses">Dragon Fruit</span><span class="tog">+</span></summary>
+        <div class="recipe-body">
+          <div><h4>You'll need</h4><ul><li>1 tbsp Dragon Fruit syrup</li><li>½ tbsp fresh lemon juice</li><li>Lemon-lime soda or sparkling water</li><li>Ice</li></ul></div>
+          <div><h4>Method</h4><ol><li>Fill a glass with ice.</li><li>Add syrup and lemon juice.</li><li>Top with soda and stir gently.</li></ol></div>
         </div>
+      </details>
 
-      </div>
-    </div>
-
-    <!-- COCKTAILS TAB -->
-    <div id="tab-cocktails" class="recipe-panel">
-      <div class="recipe-grid">
-
-        <div class="recipe-card">
-          <span class="recipe-card-emoji">✨</span>
-          <div class="recipe-card-top">
-            <div>
-              <h3 class="recipe-card-name">Brown Sugar Vanilla Fizz</h3>
-              <p class="recipe-card-syrup">🍶 Brown Sugar Vanilla Syrup</p>
-            </div>
-            <span class="recipe-card-tag cocktail">Cocktail</span>
-          </div>
-          <p class="recipe-section-label">Ingredients</p>
-          <ul class="recipe-ingredients">
-            <li>1 tbsp brown sugar vanilla syrup</li>
-            <li>1 tbsp fresh squeezed lemon juice</li>
-            <li>Alcohol of choice</li>
-            <li>4 oz ginger ale</li>
-            <li>2 oz club soda or sparkling water</li>
-            <li>Ice</li>
-          </ul>
-          <p class="recipe-section-label">Instructions</p>
-          <ol class="recipe-steps">
-            <li>Fill a glass with ice.</li>
-            <li>Add syrup, lemon juice, and alcohol of choice. Stir to combine.</li>
-            <li>Pour ginger ale over the ice.</li>
-            <li>Top with club soda or sparkling water. Stir gently and serve.</li>
-          </ol>
+      <details class="recipe">
+        <summary><h3>Toasted Marshmallow Cream Soda</h3><span class="uses">Toasted Marshmallow</span><span class="tog">+</span></summary>
+        <div class="recipe-body">
+          <div><h4>You'll need</h4><ul><li>1–2 tbsp Toasted Marshmallow syrup</li><li>IBC Cream Soda</li><li>Ice</li></ul></div>
+          <div><h4>Method</h4><ol><li>Fill a glass with ice and add the syrup.</li><li>Top with cream soda and stir gently.</li></ol></div>
         </div>
+      </details>
 
-        <div class="recipe-card">
-          <span class="recipe-card-emoji">🥃</span>
-          <div class="recipe-card-top">
-            <div>
-              <h3 class="recipe-card-name">Spicy Churro Mule</h3>
-              <p class="recipe-card-syrup">🍶 Churro Syrup</p>
-            </div>
-            <span class="recipe-card-tag cocktail">Cocktail</span>
-          </div>
-          <p class="recipe-section-label">Ingredients</p>
-          <ul class="recipe-ingredients">
-            <li>1 tbsp churro syrup</li>
-            <li>Whiskey of choice</li>
-            <li>Ginger beer to top</li>
-            <li>Ice</li>
-          </ul>
-          <p class="recipe-section-label">Instructions</p>
-          <ol class="recipe-steps">
-            <li>Fill a glass or mule mug with ice.</li>
-            <li>Add churro syrup and whiskey of choice.</li>
-            <li>Top with ginger beer and stir gently.</li>
-            <li>Optional: garnish with a cinnamon stick.</li>
-          </ol>
+      <details class="recipe">
+        <summary><h3>Spicy Churro Mule</h3><span class="uses">Churro</span><span class="tog">+</span></summary>
+        <div class="recipe-body">
+          <div><h4>You'll need</h4><ul><li>1 tbsp Churro syrup</li><li>Whiskey of choice</li><li>Ginger beer</li><li>Ice</li></ul></div>
+          <div><h4>Method</h4><ol><li>Fill a glass or mule mug with ice.</li><li>Add syrup and whiskey.</li><li>Top with ginger beer, stir, and add a cinnamon stick.</li></ol></div>
         </div>
+      </details>
 
-      </div>
-    </div>
-
-    <!-- DIRTY SODAS TAB -->
-    <div id="tab-dirty-sodas" class="recipe-panel">
-      <div class="recipe-placeholder"><div class="rp-icon">🧃</div><h3>Dirty Soda Recipes Coming Soon</h3><p>Dirty soda recipes are on their way. Follow us on Facebook for updates!</p></div>
-    </div>
-
-    <!-- HOT DRINKS TAB -->
-    <div id="tab-hot-drinks" class="recipe-panel">
-      <div class="recipe-grid">
-
-        <div class="recipe-card">
-          <span class="recipe-card-emoji">🍫</span>
-          <div class="recipe-card-top">
-            <div>
-              <h3 class="recipe-card-name">Churro Hot Chocolate</h3>
-              <p class="recipe-card-syrup">🍶 Churro Syrup</p>
-            </div>
-            <span class="recipe-card-tag hot">Hot Drink</span>
-          </div>
-          <p class="recipe-section-label">Ingredients</p>
-          <ul class="recipe-ingredients">
-            <li>1 tbsp churro syrup</li>
-            <li>Your favorite hot cocoa mix</li>
-            <li>Milk or water (per your cocoa mix instructions)</li>
-          </ul>
-          <p class="recipe-section-label">Instructions</p>
-          <ol class="recipe-steps">
-            <li>Prepare your favorite hot cocoa mix with milk or water as directed.</li>
-            <li>Stir in 1 tbsp of churro syrup.</li>
-            <li>Top with whipped cream or marshmallows if desired.</li>
-          </ol>
-          <div class="recipe-tip"><strong>Tip:</strong> Try topping with our Toasted Marshmallow Syrup drizzle for a s'mores twist!</div>
+      <details class="recipe">
+        <summary><h3>Churro Hot Chocolate</h3><span class="uses">Churro</span><span class="tog">+</span></summary>
+        <div class="recipe-body">
+          <div><h4>You'll need</h4><ul><li>1 tbsp Churro syrup</li><li>Your favorite hot cocoa mix</li><li>Milk or water</li></ul></div>
+          <div><h4>Method</h4><ol><li>Make the hot cocoa as directed.</li><li>Stir in the syrup.</li><li>Top with whipped cream or marshmallows.</li></ol></div>
+          <p class="tip">For a s'mores twist, add a little Toasted Marshmallow syrup.</p>
         </div>
+      </details>
 
-      </div>
-    </div>
-
-    <!-- LEMONADES TAB -->
-    <div id="tab-lemonades" class="recipe-panel">
-      <div class="recipe-placeholder"><div class="rp-icon">🍋</div><h3>Lemonade & Refresher Recipes Coming Soon</h3><p>Refreshing lemonade recipes are on the way. Follow us on Facebook for updates!</p></div>
-    </div>
-
-  </div>
-</section>
-
-<!-- FIND US -->
-<section id="findus">
-  <div class="findus-inner">
-    <div class="findus-text">
-      <div class="section-eyebrow">Find Us</div>
-      <h2 class="section-title">Get in touch</h2>
-      <span class="co-badge">📍 Colorado Direct Sales Only</span>
-      <p>Dakota's Craft Syrups is a Colorado cottage food business. We sell directly within Colorado. Reach out via email or Facebook to place an order or ask about our current flavors.</p>
-    </div>
-    <div class="contact-cards">
-      <a href="mailto:dlbutler16@gmail.com" class="contact-card">
-        <span class="contact-icon">✉️</span>
-        <div><p class="contact-label">Email Us</p><p class="contact-value">dlbutler16@gmail.com</p></div>
-      </a>
-      <a href="https://www.facebook.com/profile.php?id=61590146597921" target="_blank" rel="noopener" class="contact-card">
-        <span class="contact-icon">👍</span>
-        <div><p class="contact-label">Facebook</p><p class="contact-value">Dakota's Craft Syrups</p></div>
-      </a>
     </div>
   </div>
 </section>
 
-<!-- DISCLAIMER -->
-<div id="disclaimer">
-  <div class="disclaimer-inner">
-    <h3>Colorado Cottage Foods Act — Required Disclosure</h3>
-    <div class="disclaimer-box">"This product was produced in a home kitchen that is not subject to state licensure or inspection and that may also process common food allergens such as tree nuts, peanuts, eggs, soy, sesame, wheat, milk, fish, and crustacean shellfish. This product is not intended for resale."</div>
-    <p>Dakota's Craft Syrups operates under the Colorado Cottage Foods Act (C.R.S. 25-4-1614). All sales are direct to informed end consumers within the state of Colorado only. Shipping or delivery outside of Colorado is prohibited.</p>
-  </div>
-</div>
+</main>
 
-<!-- FOOTER -->
 <footer>
-  <p>© 2025 Dakota's Craft Syrups · Colorado Springs, CO · <a href="mailto:dlbutler16@gmail.com">dlbutler16@gmail.com</a></p>
-  <p style="margin-top:0.5rem">Because every drink deserves a little something extra. 💜</p>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <img class="foot-badge" src="images/logo.png" alt="" width="96" height="96" loading="lazy">
+        <span class="logo">Dakota's Craft Syrups</span>
+        <p>Handmade in Colorado Springs, CO.<br>Because every drink deserves a little something extra.</p>
+      </div>
+      <div>
+        <h4>Follow</h4>
+        <ul>
+          <li><a href="https://www.facebook.com/profile.php?id=61590146597921" target="_blank" rel="noopener">Facebook</a></li>
+          <li><a href="https://www.instagram.com/dakotascraftsyrups/" target="_blank" rel="noopener">Instagram</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:dlbutler16@gmail.com">dlbutler16@gmail.com</a></li>
+          <li><a href="#order">Order or ask a question</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <p><strong>Colorado Cottage Foods Act disclosure.</strong> "This product was produced in a home kitchen that is not subject to state licensure or inspection and that may also process common food allergens such as tree nuts, peanuts, eggs, soy, sesame, wheat, milk, fish, and crustacean shellfish. This product is not intended for resale."</p>
+      <p>Dakota's Craft Syrups operates under the Colorado Cottage Foods Act (C.R.S. 25-4-1614). All sales are direct to informed end consumers within the state of Colorado only.</p>
+      <p>© 2026 Dakota's Craft Syrups</p>
+    </div>
+  </div>
 </footer>
 
 <script>
-  function filterSyrups(cat, btn) {
-    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    document.querySelectorAll('.syrup-card').forEach(card => {
-      card.classList.toggle('syrup-hidden', cat !== 'all' && card.dataset.cat !== cat);
+/* ---- Phone menu ---- */
+const menuBtn = document.getElementById('menu-btn');
+const navLinks = document.getElementById('nav-links');
+function setMenu(open) {
+  navLinks.classList.toggle('open', open);
+  menuBtn.setAttribute('aria-expanded', open);
+  menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+}
+menuBtn.addEventListener('click', () => setMenu(!navLinks.classList.contains('open')));
+navLinks.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+
+/* ============================================================
+   SYRUP LIST: edit flavors here. The flavor menu and the order
+   form are both built from this one list.
+   ============================================================ */
+let SYRUPS = {
+  "Classic": [
+    ["Classic Simple", "Sugar, water"],
+    ["Vanilla", "Sugar, water, vanilla extract"],
+    ["Vanilla Bean", "Sugar, water, vanilla bean paste, vanilla extract"],
+    ["Brown Sugar Vanilla", "Sugar, water, molasses, vanilla extract"]
+  ],
+  "Fruit": [
+    ["Strawberry", "Strawberries, sugar, water"],
+    ["Blueberry", "Blueberries, sugar, water"],
+    ["Raspberry", "Raspberries, sugar, water"],
+    ["Dark Cherry", "Dark cherries, sugar, water"],
+    ["Dragon Fruit", "Dragon fruit, sugar, water"],
+    ["Mixed Berry", "Raspberries, blueberries, strawberries, sugar, water"]
+  ],
+  "Dessert Inspired": [
+    ["Toasted Marshmallow", "Marshmallows, sugar, water, vanilla extract"],
+    ["Churro", "Sugar, water, molasses, cinnamon, vanilla extract"],
+    ["Coconut", "Unsweetened coconut, sugar, water"],
+    ["Pumpkin Spice", "Sugar, water, pumpkin pie spice"],
+    ["Sugar Cookie", "Sugar, water, vanilla extract, almond extract"],
+    ["Banana Bread", "Sugar, water, vanilla extract, Dolce Flav banana extract"],
+    ["Apple Pie", "Sugar, water, vanilla extract, Dolce Flav apple extract"]
+  ],
+  /* SEASONAL: add or remove flavors here as the seasons change.
+     Leave the ingredients as "" to show "Ask Dakota for ingredients". */
+  "Seasonal": [
+    ["Peppermint Mocha", ""]
+  ],
+  "Sugar Free": [
+    ["Vanilla", "Water, Truvia stevia leaf sweetener, vanilla extract"],
+    ["Caramel", "Water, Truvia stevia leaf sweetener, caramel extract"],
+    ["Coconut", "Water, Truvia stevia leaf sweetener, unsweetened coconut"],
+    ["Brown Sugar Cinnamon", "Water, Truvia stevia leaf sweetener, molasses, cinnamon"],
+    ["Sugar Cookie", "Water, Truvia stevia leaf sweetener, vanilla extract, almond extract"],
+    ["Pumpkin Spice", "Water, Truvia stevia leaf sweetener, pumpkin pie spice"],
+    ["Banana Bread", "Water, Truvia stevia leaf sweetener, vanilla extract, Dolce Flav banana extract"],
+    ["Apple Pie", "Water, Truvia stevia leaf sweetener, vanilla extract, Dolce Flav apple extract"],
+    ["Peppermint Mocha (seasonal)", ""]
+  ]
+};
+
+/* SIZES AND PRICES: edit here. Every flavor is offered in every size. */
+const SIZES = [["8 oz", 10], ["4 oz", 5], ["1.5 oz", 2]];
+
+const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const fullName = (cat, name) => cat === "Sugar Free" ? "Sugar Free " + name : name;
+
+/* ---- Flavor menu ---- */
+/* Each category is a collapsible group: open on wide screens, tap-to-open on phones */
+const GROUP_NOTES = {
+  "Sugar Free": "Sweetened with Truvia stevia leaf sweetener.",
+  "Seasonal": "Available for a limited time. Ask Dakota what's in season now."
+};
+const menuGroup = cat => `<details class="menu-group" open><summary><h3>${esc(cat)}</h3><span class="count">${SYRUPS[cat].length} flavors</span></summary>` +
+  (GROUP_NOTES[cat] ? `<p class="group-note">${esc(GROUP_NOTES[cat])}</p>` : '') +
+  SYRUPS[cat].map(([n, ing]) => `<div class="item"><strong>${esc(n)}</strong><span>${esc(ing || 'Ask Dakota for ingredients')}</span></div>`).join('') + `</details>`;
+const phoneQuery = window.matchMedia('(max-width: 900px)');
+function syncMenu() { document.querySelectorAll('.menu-group').forEach((d, i) => { d.open = !phoneQuery.matches || i === 0; }); }
+phoneQuery.addEventListener('change', syncMenu);
+
+function renderMenu() {
+  /* Spread the categories over three columns, keeping columns roughly even */
+  const cols = [[], [], []], size = [0, 0, 0];
+  const cats = Object.keys(SYRUPS);
+  const total = cats.reduce((s, c) => s + SYRUPS[c].length + 2, 0);
+  let col = 0;
+  cats.forEach(c => {
+    if (col < 2 && size[col] > 0 && size[col] + (SYRUPS[c].length + 2) / 2 > total / 3) col++;
+    cols[col].push(c); size[col] += SYRUPS[c].length + 2;
+  });
+  document.getElementById('menu-list').innerHTML = cols.map(c => `<div>${c.map(menuGroup).join('')}</div>`).join('');
+  syncMenu();
+}
+renderMenu();
+
+/* (order builder is defined after the mode code, which it uses) */
+
+/* ---- Order vs question mode ---- */
+const orderForm = document.getElementById('order-form');
+const isQuestion = () => orderForm.querySelector('input[name="Request type"]:checked').value === 'Question';
+function applyMode() {
+  const q = isQuestion();
+  document.getElementById('picker-set').hidden = q;
+  document.getElementById('co-field').hidden = q;
+  document.getElementById('co-check').required = !q;
+  document.getElementById('location-field').hidden = q;
+  document.getElementById('location').required = !q;
+  const notes = document.getElementById('notes');
+  notes.required = q;
+  notes.placeholder = q ? 'Ask about flavors, ingredients, pairings, anything' : 'Timing, a gift, anything Dakota should know';
+  document.getElementById('notes-label').textContent = q ? 'Your question' : 'Anything else?';
+  document.getElementById('notes-opt').hidden = q;
+  document.getElementById('subject-field').value = q ? 'New question from the website' : 'New syrup order request';
+  document.getElementById('submit-btn').textContent = q ? 'Send question' : 'Send order request';
+  orderForm.querySelector('.form-error').textContent = '';
+}
+orderForm.querySelectorAll('input[name="Request type"]').forEach(r => r.addEventListener('change', applyMode));
+applyMode();
+
+/* ---- Order builder ---- */
+const items = [];   /* { id, size (index into SIZES), q } */
+const flavorSel = document.getElementById('b-flavor');
+function fillFlavors() {
+  flavorSel.innerHTML = '<option value="">Choose a flavor</option>' +
+    Object.entries(SYRUPS).map(([cat, list]) =>
+      `<optgroup label="${esc(cat)}">` +
+      list.map(([n]) => `<option value="${esc(fullName(cat, n))}">${esc(fullName(cat, n))}</option>`).join('') +
+      `</optgroup>`).join('');
+}
+fillFlavors();
+
+const sizeBox = document.getElementById('b-sizes');
+sizeBox.innerHTML = SIZES.map(([sz, pr], i) =>
+  `<label><input type="radio" name="b-size" form="b-none" value="${i}"${i === 0 ? ' checked' : ''}><span>${sz}<small>$${pr}</small></span></label>`).join('');
+
+let bQty = 1;
+const bQtyOut = document.getElementById('b-qty');
+document.querySelectorAll('#builder [data-q]').forEach(b => b.addEventListener('click', () => {
+  bQty = Math.max(1, Math.min(24, bQty + Number(b.dataset.q)));
+  bQtyOut.textContent = bQty;
+}));
+
+const listEl = document.getElementById('order-list');
+const errEl = () => orderForm.querySelector('.form-error');
+document.getElementById('b-add').addEventListener('click', () => {
+  const id = flavorSel.value;
+  if (!id) { errEl().textContent = 'Choose a flavor first.'; flavorSel.focus(); return; }
+  errEl().textContent = '';
+  const size = Number(sizeBox.querySelector('input:checked').value);
+  const existing = items.find(it => it.id === id && it.size === size);
+  if (existing) existing.q = Math.min(48, existing.q + bQty); else items.push({ id, size, q: bQty });
+  flavorSel.value = ''; bQty = 1; bQtyOut.textContent = 1;
+  renderList();
+});
+
+listEl.addEventListener('click', e => {
+  const b = e.target.closest('button[data-i]');
+  if (!b) return;
+  const it = items[b.dataset.i];
+  if (b.dataset.act === 'remove') items.splice(b.dataset.i, 1);
+  else it.q = Math.max(1, Math.min(48, it.q + Number(b.dataset.act)));
+  renderList();
+});
+
+function renderList() {
+  listEl.innerHTML = items.length ? items.map((it, i) => {
+    const [sz, pr] = SIZES[it.size];
+    return `<li><div><strong>${esc(it.id)}</strong><span>${sz} · $${pr} each</span></div>
+      <div class="li-qty"><button type="button" data-i="${i}" data-act="-1" aria-label="One fewer">−</button><output>${it.q}</output><button type="button" data-i="${i}" data-act="1" aria-label="One more">+</button></div>
+      <b>$${it.q * pr}</b>
+      <button type="button" class="li-x" data-i="${i}" data-act="remove" aria-label="Remove ${esc(it.id)} ${sz}">×</button></li>`;
+  }).join('') : '<li class="empty">Nothing added yet. Pick a flavor and size above.</li>';
+  updateSummary();
+}
+
+function updateSummary() {
+  const n = items.reduce((s, it) => s + it.q, 0);
+  const total = items.reduce((s, it) => s + it.q * SIZES[it.size][1], 0);
+  document.getElementById('summary-count').textContent = n ? `${n} bottle${n > 1 ? 's' : ''}, estimated total` : 'Estimated total';
+  document.getElementById('summary-total').textContent = '$' + total;
+  document.getElementById('order-field').value = items.map(it => `${it.q} x ${it.id} (${SIZES[it.size][0]})`).join('\n');
+  document.getElementById('bottles-field').value = n;
+  document.getElementById('total-field').value = '$' + total;
+  return n;
+}
+renderList();
+
+/* ---- Live flavor list from Google Sheets ----
+   FLAVOR SHEET: paste the "Publish to web" CSV link of the flavor sheet here.
+   Sheet columns: Category | Flavor | Ingredients | On menu (yes/no)
+   If the link is empty or the sheet can't be reached, the built-in SYRUPS list above is used. */
+const FLAVOR_SHEET_CSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTu2l_R495xncOIaj9FBtEBP7BgwLFwExVqdlH7G_rl0CB5OHb8zgN3x7b_M4Pu_oeGQImLuSYYLJ7s/pub?gid=1204460475&single=true&output=csv";
+
+function parseCSV(text) {
+  const rows = []; let row = [], cell = '', q = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (q) {
+      if (ch === '"' && text[i + 1] === '"') { cell += '"'; i++; }
+      else if (ch === '"') q = false;
+      else cell += ch;
+    } else if (ch === '"') q = true;
+    else if (ch === ',') { row.push(cell); cell = ''; }
+    else if (ch === '\n' || ch === '\r') {
+      if (ch === '\r' && text[i + 1] === '\n') i++;
+      row.push(cell); rows.push(row); row = []; cell = '';
+    } else cell += ch;
+  }
+  if (cell || row.length) { row.push(cell); rows.push(row); }
+  return rows;
+}
+
+async function loadFlavorSheet() {
+  if (!FLAVOR_SHEET_CSV) return;
+  try {
+    const res = await fetch(FLAVOR_SHEET_CSV, { cache: 'no-store' });
+    if (!res.ok) throw new Error(res.status);
+    const rows = parseCSV(await res.text());
+    const head = rows.shift().map(h => h.trim().toLowerCase());
+    const col = name => head.findIndex(h => h.startsWith(name));
+    const [cC, fC, iC, oC] = [col('category'), col('flavor'), col('ingredient'), col('on menu')];
+    const list = {};
+    rows.forEach(r => {
+      const cat = (r[cC] || '').trim(), name = (r[fC] || '').trim();
+      const on = oC < 0 ? 'yes' : (r[oC] || '').trim().toLowerCase();
+      if (!cat || !name || ['no', 'n', 'false', 'off'].includes(on)) return;
+      (list[cat] = list[cat] || []).push([name, (r[iC] || '').trim()]);
     });
+    if (!Object.keys(list).length) return;
+    SYRUPS = list;
+    renderMenu();
+    fillFlavors();
+  } catch (e) {
+    console.warn('Flavor sheet not loaded, using built-in list.', e);
   }
-  function filterSyrupsSF(btn) {
-    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    document.querySelectorAll('.syrup-card').forEach(card => {
-      const hasBadge = card.querySelector('.sugar-free-badge');
-      card.classList.toggle('syrup-hidden', !hasBadge);
-    });
+}
+loadFlavorSheet();
+
+
+const checks = {
+  'order-form': () => {
+    if (isQuestion()) { ['order-field', 'bottles-field', 'total-field'].forEach(id => document.getElementById(id).value = ''); return ''; }
+    return updateSummary() === 0 ? 'Please add at least one syrup to your order (pick a flavor and press Add).' : '';
   }
-  function showTab(tab, btn) {
-    document.querySelectorAll('.recipe-tab').forEach(b => b.classList.remove('active'));
-    document.querySelectorAll('.recipe-panel').forEach(p => p.classList.remove('active'));
-    btn.classList.add('active');
-    document.getElementById('tab-' + tab).classList.add('active');
-  }
+};
+
+/* ---- Submit to Formspree ----
+   FORMSPREE SETUP: put your Formspree form ID here (the part after /f/
+   in your endpoint URL, e.g. "xyzabcde"). The form handles orders and
+   questions; each email shows "Request type: Order" or "Question". */
+const FORMSPREE_ID = "xeakzvvq";
+
+function fieldName(el) {
+  const l = el.labels[0]?.cloneNode(true);
+  if (!l) return 'your details';
+  l.querySelectorAll('.opt').forEach(o => o.remove());
+  const t = l.textContent.trim().toLowerCase();
+  return t.startsWith('your ') ? t : 'your ' + t;
+}
+document.querySelectorAll('form[data-formspree]').forEach(form => {
+  const errorEl = form.querySelector('.form-error');
+  const btn = form.querySelector('button[type=submit]');
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    errorEl.textContent = '';
+    const extra = checks[form.id] && checks[form.id]();
+    if (extra) { errorEl.textContent = extra; return; }
+    const bad = [...form.querySelectorAll('[required]')].find(el => !el.checkValidity());
+    if (bad) {
+      errorEl.textContent = bad.type === 'checkbox' ? 'Please check the box to confirm.'
+        : bad.type === 'email' && bad.value ? 'Please enter a valid email address.'
+        : 'Please fill in ' + fieldName(bad) + '.';
+      bad.focus(); return;
+    }
+    if (FORMSPREE_ID === 'YOUR_FORM_ID') { errorEl.textContent = 'This form is not connected yet. Please email dlbutler16@gmail.com for now.'; return; }
+    btn.disabled = true; btn.textContent = 'Sending…';
+    try {
+      const res = await fetch('https://formspree.io/f/' + FORMSPREE_ID, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } });
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}));
+        throw new Error((data.errors || []).map(x => x.message).join(' '));
+      }
+      form.hidden = true;
+      const thanks = form.nextElementSibling;
+      if (isQuestion()) thanks.querySelector('p').textContent = "Your question is on its way to Dakota. She'll be in touch soon.";
+      thanks.hidden = false;
+    } catch (err) {
+      btn.disabled = false; applyMode();
+      errorEl.textContent = (err.message ? err.message + ' ' : 'Something went wrong sending this. ') + 'Please try again, or email dlbutler16@gmail.com.';
+    }
+  });
+});
 </script>
 </body>
 </html>
