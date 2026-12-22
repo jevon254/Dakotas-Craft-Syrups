@@ -181,7 +181,7 @@
   .ts-box:not(:empty) { margin-bottom: 1rem; min-height: 65px; }
   .form-consent { font-size: .82rem; color: #6B6374; margin-top: .25rem; max-width: 60ch; }
   .form-error { color: #A4262C; font-size: .9rem; margin-top: .75rem; min-height: 1.3em; }
-  .hp { position: absolute; left: -9999px; }
+  .hp { display: none !important; }
   .thanks { padding: 3rem 0; }
   .thanks h3 { font-size: 2rem; margin-bottom: .6rem; }
   .thanks p { color: var(--muted); }
@@ -868,6 +868,8 @@ document.querySelectorAll('form[data-formspree]').forEach(form => {
       errorEl.textContent = 'One moment, we\'re checking that you\'re not a bot. Please try again in a few seconds.'; return;
     }
     if (FORMSPREE_ID === 'YOUR_FORM_ID') { errorEl.textContent = 'This form is not connected yet. Please email dlbutler16@gmail.com for now.'; return; }
+    /* Browser autofill can fill the hidden bot trap; Turnstile does the real bot check. */
+    if (TURNSTILE_SITE_KEY) form.querySelectorAll('[name="_gotcha"]').forEach(h => { h.value = ''; });
     btn.disabled = true; btn.textContent = 'Sending…';
     try {
       const res = await fetch('https://formspree.io/f/' + FORMSPREE_ID, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } });
