@@ -178,6 +178,7 @@
   textarea { min-height: 120px; resize: vertical; }
   .check { display: flex; gap: .65rem; font-weight: 400; font-size: .92rem; }
   .check input { margin-top: .3rem; width: 17px; height: 17px; accent-color: var(--plum); flex-shrink: 0; }
+  .ts-box:not(:empty) { margin-bottom: 1rem; min-height: 65px; }
   .form-consent { font-size: .82rem; color: #6B6374; margin-top: .25rem; max-width: 60ch; }
   .form-error { color: #A4262C; font-size: .9rem; margin-top: .75rem; min-height: 1.3em; }
   .hp { position: absolute; left: -9999px; }
@@ -431,6 +432,7 @@
           </div>
         </fieldset>
 
+        <div id="ts-box" class="ts-box"></div>
         <button type="submit" class="btn" id="submit-btn">Send order request</button>
         <p class="form-error" role="alert"></p>
         <p class="form-consent">By sending this form you agree to be contacted by email, text, or phone regarding your request. Your details are delivered through our form service, Formspree, and are only used to reply to you. We never sell or share them.</p>
@@ -825,6 +827,19 @@ const checks = {
    FORMSPREE SETUP: put your Formspree form ID here (the part after /f/
    in your endpoint URL, e.g. "xyzabcde"). The form handles orders and
    questions; each email shows "Request type: Order" or "Question". */
+/* BOT CHECK: Cloudflare Turnstile site key (public, safe to put here).
+   Leave "" to turn the check off. The secret key goes in Formspree, never here. */
+const TURNSTILE_SITE_KEY = "0x4AAAAAAG85uqGwMROgzumL";
+let tsWidget = null;
+window.onTurnstileLoad = () => {
+  tsWidget = turnstile.render('#ts-box', { sitekey: TURNSTILE_SITE_KEY, 'refresh-expired': 'auto', theme: 'light' });
+};
+if (TURNSTILE_SITE_KEY) {
+  const ts = document.createElement('script');
+  ts.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onTurnstileLoad';
+  ts.async = true; ts.defer = true;
+  document.head.appendChild(ts);
+}
 const FORMSPREE_ID = "xeakzvvq";
 
 function fieldName(el) {
@@ -849,6 +864,9 @@ document.querySelectorAll('form[data-formspree]').forEach(form => {
         : 'Please fill in ' + fieldName(bad) + '.';
       bad.focus(); return;
     }
+    if (TURNSTILE_SITE_KEY && !form.querySelector('[name="cf-turnstile-response"]')?.value) {
+      errorEl.textContent = 'One moment, we\'re checking that you\'re not a bot. Please try again in a few seconds.'; return;
+    }
     if (FORMSPREE_ID === 'YOUR_FORM_ID') { errorEl.textContent = 'This form is not connected yet. Please email dlbutler16@gmail.com for now.'; return; }
     btn.disabled = true; btn.textContent = 'Sending…';
     try {
@@ -863,6 +881,7 @@ document.querySelectorAll('form[data-formspree]').forEach(form => {
       thanks.hidden = false;
     } catch (err) {
       btn.disabled = false; applyMode();
+      if (window.turnstile && tsWidget !== null) turnstile.reset(tsWidget);
       errorEl.textContent = (err.message ? err.message + ' ' : 'Something went wrong sending this. ') + 'Please try again, or email dlbutler16@gmail.com.';
     }
   });
